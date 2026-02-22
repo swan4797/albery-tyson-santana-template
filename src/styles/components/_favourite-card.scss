@@ -1,0 +1,173 @@
+// ========================================
+// FAVOURITE CARD STYLES
+// Styles for dynamically rendered favourite cards
+// Using centralized design tokens
+// ========================================
+
+@use '../tokens/colors' as colors;
+@use '../tokens/effects' as effects;
+@use '../tokens/spacing' as spacing;
+@use '../tokens/typography' as typography;
+@use '../mixins' as *;
+
+.favourite-card {
+  background: colors.$color-bg-secondary;
+  border: 1px solid colors.$color-border-light;
+  overflow: hidden;
+  transition: all effects.$transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: effects.$shadow-lg;
+  }
+
+  &--removing {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.favourite-card__image {
+  position: relative;
+  height: 200px;
+  background: colors.$color-bg-tertiary;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform effects.$transition-slow;
+  }
+
+  .favourite-card:hover & img {
+    transform: scale(1.05);
+  }
+}
+
+.favourite-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: colors.$color-text-muted;
+}
+
+.favourite-card__remove {
+  position: absolute;
+  top: spacing.$space-3;
+  right: spacing.$space-3;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: colors.$color-bg-secondary;
+  border: 2px solid colors.$color-primary;
+  border-radius: 50%;
+  color: colors.$color-primary;
+  cursor: pointer;
+  transition: all effects.$transition-fast;
+  z-index: 2;
+
+  &:hover {
+    background: colors.$color-primary;
+    color: colors.$color-text-light;
+    transform: scale(1.1);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: effects.$focus-ring;
+  }
+}
+
+.favourite-card__badge {
+  position: absolute;
+  bottom: spacing.$space-3;
+  left: spacing.$space-3;
+  padding: spacing.$space-1 spacing.$space-3;
+  font-family: typography.$font-family-body;
+  font-size: 0.6875rem;
+  font-weight: typography.$font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  &--sale {
+    background: colors.$color-bg-primary;
+    color: colors.$color-text-light;
+  }
+
+  &--let {
+    background: colors.$color-secondary;
+    color: colors.$color-text-light;
+  }
+}
+
+.favourite-card__content {
+  display: block;
+  padding: spacing.$space-5;
+  text-decoration: none;
+  color: inherit;
+  transition: background effects.$transition-fast;
+
+  &:hover {
+    background: colors.$color-bg-tertiary;
+  }
+}
+
+.favourite-card__address {
+  font-family: typography.$font-family-heading;
+  font-size: 1rem;
+  font-weight: typography.$font-weight-medium;
+  color: colors.$color-text-primary;
+  margin: 0 0 spacing.$space-3 0;
+  line-height: typography.$line-height-tight;
+  @include line-clamp(2);
+  transition: color effects.$transition-fast;
+
+  .favourite-card:hover & {
+    color: colors.$color-primary;
+  }
+}
+
+.favourite-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.$space-3;
+  margin-bottom: spacing.$space-4;
+}
+
+.favourite-card__spec {
+  display: flex;
+  align-items: center;
+  gap: spacing.$space-1;
+  font-size: 0.8125rem;
+  color: colors.$color-text-secondary;
+
+  svg {
+    color: colors.$color-text-muted;
+  }
+}
+
+.favourite-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: spacing.$space-3;
+}
+
+.favourite-card__price {
+  font-family: typography.$font-family-heading;
+  font-size: 1.125rem;
+  font-weight: typography.$font-weight-semibold;
+  color: colors.$color-primary;
+  margin: 0;
+}
+
+.favourite-card__saved {
+  font-size: 0.75rem;
+  color: colors.$color-text-muted;
+  margin: 0;
+}

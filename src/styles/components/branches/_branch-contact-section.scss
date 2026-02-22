@@ -1,0 +1,105 @@
+// ========================================
+// BRANCH CONTACT SECTION STYLES
+// Premium contact card with icon accents
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+
+.branch-contact {
+  padding: clamp(40px, 6vw, 60px) 0;
+  background: colors.$color-bg-tertiary;
+
+  &__container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  &__card {
+    background: colors.$color-bg-primary;
+    border: 1px solid colors.$color-border-light;
+    border-radius: effects.$radius-xl;
+    padding: clamp(32px, 5vw, 48px);
+    text-align: center;
+    box-shadow: effects.$shadow-md;
+  }
+
+  &__title {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: typography.$font-weight-semibold;
+    color: colors.$color-text-light;
+    margin: 0 0 spacing.$space-8;
+    letter-spacing: -0.01em;
+  }
+
+  &__items {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem 2.5rem;
+    flex-direction: column;
+    align-items: start;
+    max-width: 260px;
+    margin: auto;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: spacing.$space-3;
+    font-size: typography.$font-size-base;
+    color: colors.$color-text-light;
+    transition: effects.$transition-base;
+
+    &:hover {
+      .branch-contact__icon {
+        background: colors.$color-accent;
+        border-color: colors.$color-accent;
+
+        svg {
+          color: colors.$color-bg-primary;
+        }
+      }
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    border: 1px solid colors.$color-text-light-15;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all effects.$transition-fast;
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      color: colors.$color-text-light;
+      transition: color effects.$transition-fast;
+    }
+  }
+
+  &__link {
+    color: colors.$color-text-light;
+    text-decoration: none;
+    transition: effects.$transition-fast;
+    font-weight: typography.$font-weight-medium;
+
+    &:hover {
+      color: colors.$color-accent;
+    }
+  }
+
+  &__text {
+    color: colors.$color-text-light-90;
+    font-weight: typography.$font-weight-regular;
+    text-align: start;
+  }
+}

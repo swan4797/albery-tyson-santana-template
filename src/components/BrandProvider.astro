@@ -1,0 +1,50 @@
+---
+// ========================================
+// BRAND PROVIDER
+// Injects dynamic brand styles from Stratos CRM
+// ========================================
+//
+// This component fetches brand settings and injects
+// CSS custom properties into :root, connecting
+// Stratos CRM branding to the site's token system.
+//
+// USAGE:
+// Include in Layout.astro <head> section:
+// <BrandProvider />
+//
+// ========================================
+
+import { fetchBrandSettings, generateCssVariables, getDefaultBrandSettings } from '../lib/brand'
+
+// Fetch brand settings from Stratos API
+let brand = getDefaultBrandSettings()
+
+try {
+  brand = await fetchBrandSettings()
+} catch (error) {
+  console.error('[BrandProvider] Error fetching brand settings:', error)
+}
+
+// Generate CSS variables
+const cssVariables = generateCssVariables(brand)
+---
+
+<!-- Brand CSS Custom Properties -->
+<style is:global set:html={`:root { ${cssVariables} }`}></style>
+
+<!-- SEO Meta Tags (if configured) -->
+{brand.meta_description && (
+  <meta name="description" content={brand.meta_description} />
+)}
+{brand.og_title && (
+  <meta property="og:title" content={brand.og_title} />
+)}
+{brand.og_description && (
+  <meta property="og:description" content={brand.og_description} />
+)}
+{brand.og_image_url && (
+  <meta property="og:image" content={brand.og_image_url} />
+)}
+{brand.business_name && (
+  <meta property="og:site_name" content={brand.business_name} />
+)}

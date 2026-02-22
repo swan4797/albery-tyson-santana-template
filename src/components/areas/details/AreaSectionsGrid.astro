@@ -1,0 +1,69 @@
+---
+// ========================================
+// AREA SECTIONS GRID COMPONENT
+// "Living in [area]" section with info cards
+// ========================================
+
+import AreaSectionCard from './AreaSectionCard.astro'
+import type { AreaSection } from '../../../lib/area-guides'
+
+interface Props {
+  areaName: string
+  localAmenities?: AreaSection | null
+  schools?: AreaSection | null
+  transport?: AreaSection | null
+  demographics?: AreaSection | null
+  hasContent: (section: AreaSection | null | undefined) => boolean
+}
+
+const { areaName, localAmenities, schools, transport, demographics, hasContent } = Astro.props
+
+const hasAnySection = hasContent(localAmenities) || hasContent(schools) || hasContent(transport) || hasContent(demographics)
+
+// Build sections array with numbers for display
+const sections = [
+  { data: localAmenities, title: 'Local Amenities', icon: 'amenities' as const },
+  { data: schools, title: 'Schools & Education', icon: 'schools' as const },
+  { data: transport, title: 'Transport Links', icon: 'transport' as const },
+  { data: demographics, title: 'Community & Demographics', icon: 'demographics' as const },
+].filter(s => hasContent(s.data))
+---
+
+{hasAnySection && (
+  <section class="area-sections">
+    <div class="area-sections__container">
+      <div class="area-sections__layout">
+        <!-- Left Column: Image + Intro -->
+        <div class="area-sections__left">
+          <div class="area-sections__image">
+            <img
+              src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80"
+              alt={`Living in ${areaName}`}
+              loading="lazy"
+            />
+          </div>
+          <div class="area-sections__intro">
+            <span class="area-sections__eyebrow">Area Guide</span>
+            <h2 class="area-sections__title">Living in {areaName}</h2>
+          </div>
+        </div>
+
+        <!-- Right Column: Numbered Section List -->
+        <div class="area-sections__list">
+          {sections.map((section, index) => (
+            <AreaSectionCard
+              title={section.data?.title || section.title}
+              content={section.data?.content}
+              icon={section.icon}
+              number={index + 1}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style lang="scss">
+  @use '../../../styles/components/areas/area-sections-grid';
+</style>

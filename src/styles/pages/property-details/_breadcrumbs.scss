@@ -1,0 +1,74 @@
+// ========================================
+// BREADCRUMBS STYLES
+// Navigation breadcrumb trail
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../mixins' as *;
+
+// Local design tokens
+$page-width: 1200px;
+
+.breadcrumbs {
+  border-bottom: 1px solid colors.$color-border-light;
+  padding: 5rem 2rem 1rem;
+  margin-top: 1rem;
+
+  @media (max-width: 768px) {
+    padding: 0.875rem 1rem;
+    margin-top: 2rem;
+  }
+
+  &__container {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+
+    li {
+      display: flex;
+      align-items: center;
+
+      &:not(:last-child)::after {
+        content: '/';
+        margin-left: 0.5rem;
+        color: colors.$color-border-light;
+      }
+    }
+
+    a {
+      color: colors.$color-text-muted;
+      text-decoration: none;
+      transition: color effects.$transition-fast;
+
+      &:hover {
+        color: colors.$color-primary;
+      }
+    }
+
+    .current {
+      color: colors.$color-text-primary;
+      font-weight: 500;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      @media (max-width: 768px) {
+        max-width: 200px;
+      }
+    }
+  }
+}

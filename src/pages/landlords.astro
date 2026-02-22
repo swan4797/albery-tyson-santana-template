@@ -1,0 +1,134 @@
+---
+// ========================================
+// LANDLORDS PAGE
+// Services page for property landlords
+// Dynamic content from Stratos CRM
+// ========================================
+
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import IntroSection from '../components/static-page/layouts/IntroSection.astro'
+import ContentBlock from '../components/static-page/layouts/ContentBlock.astro'
+import CTABanner from '../components/static-page/layouts/CTABanner.astro'
+
+// Page content utilities
+import {
+  getPageContent,
+  hasSection,
+  getSectionTitle,
+  getSectionContent,
+  getSectionImage,
+  getHeroImage,
+} from '../lib/pages'
+
+// Fetch landlords page content from Stratos CRM
+const pageContent = await getPageContent('landlords')
+
+// Get hero image from CMS
+const heroImage = getHeroImage(pageContent)
+
+const pageTitle = pageContent?.page_title || 'Landlord Services'
+const pageDescription = 'Professional letting and property management services for landlords. Maximise your rental income with expert support.'
+
+// Check which sections exist in CMS
+const hasServices = hasSection(pageContent, 'services')
+const hasWhyLetWithUs = hasSection(pageContent, 'why_let_with_us')
+const hasCompliance = hasSection(pageContent, 'compliance')
+const hasCta = hasSection(pageContent, 'cta')
+
+// Get section images
+const servicesImage = getSectionImage(pageContent, 'services')
+const whyLetWithUsImage = getSectionImage(pageContent, 'why_let_with_us')
+const complianceImage = getSectionImage(pageContent, 'compliance')
+const ctaImage = getSectionImage(pageContent, 'cta')
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <!-- Hero Section -->
+  <Hero
+    headline={pageTitle}
+    description={pageContent?.content || "From finding quality tenants to full property management, we take the stress out of being a landlord."}
+    ctaText="Get a Rental Valuation"
+    ctaLink="/valuation"
+    backgroundType="image"
+    backgroundSrc={heroImage?.url || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"}
+    overlayOpacity="dark"
+    showPhoneButton={false}
+    showScrollIndicator={false}
+  />
+
+  <!-- Intro Section -->
+  <IntroSection
+    title="Maximise Your Rental Income"
+    subtitle="Landlord Services"
+    description="Whether you own one property or a portfolio, we understand that your rental income matters. Our letting services are designed to minimise void periods, find reliable tenants, and ensure your property is well-maintained."
+    ctaText="Request a valuation"
+    ctaLink="/valuation"
+  />
+
+  <!-- Content Blocks - Alternating Layout -->
+  {hasServices && (
+    <ContentBlock
+      blockKey="services"
+      pageContent={pageContent}
+      mediaSrc={servicesImage?.url || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80"}
+      mediaAlt={servicesImage?.alt || "Our landlord services"}
+      title="Our Landlord Services"
+      subtitle="Complete Solutions"
+      description="Whether you own one property or a portfolio, we understand that your rental income matters. Our letting services are designed to minimise void periods, find reliable tenants, and ensure your property is well-maintained."
+      ctaText="Learn more"
+      ctaLink="/contact"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+
+  {hasWhyLetWithUs && (
+    <ContentBlock
+      blockKey="why_let_with_us"
+      pageContent={pageContent}
+      mediaSrc={whyLetWithUsImage?.url || "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80"}
+      mediaAlt={whyLetWithUsImage?.alt || "Why let with us"}
+      title="Why Let With Us"
+      subtitle="Your Investment Protected"
+      description="Tenant find service, rent collection, full property management, inventory and check-in/out, maintenance coordination, and legal compliance management. We offer a range of services so you can choose the level of support that works best for you."
+      ctaText="View packages"
+      ctaLink="/contact"
+      imagePosition="right"
+      overlayStrength="light"
+      textBackground="#f9f9f9"
+    />
+  )}
+
+  <!-- CTA Banner -->
+  {hasCta && (
+    <CTABanner
+      blockKey="cta"
+      pageContent={pageContent}
+      backgroundType={ctaImage?.url ? "image" : "none"}
+      backgroundSrc={ctaImage?.url}
+      primaryCtaText="Request Valuation"
+      primaryCtaLink="/valuation"
+      secondaryCtaText="Contact Us"
+      secondaryCtaLink="/contact"
+    />
+  )}
+
+  {hasCompliance && (
+    <ContentBlock
+      blockKey="compliance"
+      pageContent={pageContent}
+      mediaSrc={complianceImage?.url || "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1200&q=80"}
+      mediaAlt={complianceImage?.alt || "Compliance and safety"}
+      title="Compliance & Safety"
+      subtitle="Peace of Mind"
+      description="14 days average time to let, 99% rent collection rate, and over 200 properties managed. We stay up-to-date with all the latest legislation and compliance requirements, so you can have peace of mind."
+      ctaText="Get started"
+      ctaLink="/contact"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+
+
+</Layout>

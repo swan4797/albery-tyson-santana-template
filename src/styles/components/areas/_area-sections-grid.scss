@@ -1,0 +1,99 @@
+// ========================================
+// AREA SECTIONS GRID STYLES
+// Two-column layout: Image+intro left, numbered list right
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+@use '../../mixins' as *;
+
+.area-sections {
+  padding: clamp(60px, 8vw, 100px) 0;
+  background: colors.$color-bg-secondary;
+
+  &__container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  // ----------------------------------------
+  // TWO-COLUMN LAYOUT
+  // ----------------------------------------
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 6vw, 60px);
+
+    @include md {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: start;
+    }
+  }
+
+  // ----------------------------------------
+  // LEFT COLUMN: IMAGE + INTRO
+  // ----------------------------------------
+
+  &__left {
+    @include md {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  &__image {
+    position: relative;
+    margin-bottom: spacing.$space-6;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    @include md {
+      margin-bottom: spacing.$space-8;
+    }
+  }
+
+  &__intro {
+    padding-right: spacing.$space-4;
+  }
+
+  &__eyebrow {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: typography.$font-weight-medium;
+    color: colors.$color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: spacing.$space-3;
+  }
+
+  &__title {
+    font-family: typography.$font-family-heading;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: typography.$font-weight-regular;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-tight;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  // ----------------------------------------
+  // RIGHT COLUMN: NUMBERED LIST
+  // ----------------------------------------
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+}

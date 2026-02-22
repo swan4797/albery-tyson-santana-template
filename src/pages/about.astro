@@ -1,0 +1,132 @@
+---
+// ========================================
+// ABOUT PAGE
+// Company information and team page
+// Dynamic content from Stratos CRM
+// ========================================
+
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import IntroSection from '../components/static-page/layouts/IntroSection.astro'
+import ContentBlock from '../components/static-page/layouts/ContentBlock.astro'
+import CTABanner from '../components/static-page/layouts/CTABanner.astro'
+
+// Page content utilities
+import {
+  getPageContent,
+  hasSection,
+  getSectionTitle,
+  getSectionContent,
+  getSectionImage,
+  getHeroImage,
+} from '../lib/pages'
+
+// Fetch about page content from Stratos CRM
+const pageContent = await getPageContent('about')
+
+// Get hero image from CMS
+const heroImage = getHeroImage(pageContent)
+
+const pageTitle = pageContent?.page_title || 'About Us'
+const pageDescription = 'Learn more about our team and our commitment to helping you find your perfect property.'
+
+// Check which sections exist in CMS
+const hasOurStory = hasSection(pageContent, 'our_story')
+const hasOurValues = hasSection(pageContent, 'what_makes_us_different')
+const hasMeetTheTeam = hasSection(pageContent, 'coverage_area')
+const hasCta = hasSection(pageContent, 'cta')
+
+// Get section images
+const ourStoryImage = getSectionImage(pageContent, 'our_story')
+const ourValuesImage = getSectionImage(pageContent, 'what_makes_us_different')
+const meetTheTeamImage = getSectionImage(pageContent, 'coverage_area')
+const ctaImage = getSectionImage(pageContent, 'cta')
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <!-- Hero Section -->
+  <Hero
+    headline={pageTitle}
+    description={pageContent?.content || "With years of local expertise and a passion for property, we're here to help you every step of the way."}
+    ctaText="Get in Touch"
+    ctaLink="/contact"
+    backgroundType="image"
+    backgroundSrc={heroImage?.url || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"}
+    overlayOpacity="dark"
+    showPhoneButton={false}
+    showScrollIndicator={false}
+  />
+
+  <!-- Intro Section -->
+  <IntroSection
+    title="Your Trusted Local Estate Agent"
+    subtitle="Who We Are"
+    description="What started as a small family business has grown into a thriving agency with a reputation for excellence. Our commitment to outstanding service and local expertise has earned us the trust of thousands of clients over the years."
+    ctaText="Get in touch"
+    ctaLink="/contact"
+  />
+
+  <!-- Content Blocks - Alternating Layout -->
+  {hasOurStory && (
+    <ContentBlock
+      blockKey="our_story"
+      pageContent={pageContent}
+      mediaSrc={ourStoryImage?.url || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80"}
+      mediaAlt={ourStoryImage?.alt || "Our story"}
+      title="Our Story"
+      subtitle="Who We Are"
+      description="What started as a small family business has grown into a thriving agency with a reputation for excellence. Our commitment to outstanding service and local expertise has earned us the trust of thousands of clients over the years."
+      ctaText="Meet the team"
+      ctaLink="/contact"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+
+  {hasOurValues && (
+    <ContentBlock
+      blockKey="what_makes_us_different"
+      pageContent={pageContent}
+      mediaSrc={ourValuesImage?.url || "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1200&q=80"}
+      mediaAlt={ourValuesImage?.alt || "Our values"}
+      title="Our Values"
+      subtitle="What We Stand For"
+      description="Integrity, excellence, and client focus are at the heart of everything we do. We believe in transparent communication, honest advice, and going the extra mile to ensure every client achieves their property goals."
+      ctaText="Our services"
+      ctaLink="/sellers"
+      imagePosition="right"
+      overlayStrength="light"
+      textBackground="#f9f9f9"
+    />
+  )}
+
+  {hasMeetTheTeam && (
+    <ContentBlock
+      blockKey="coverage_area"
+      pageContent={pageContent}
+      mediaSrc={meetTheTeamImage?.url || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"}
+      mediaAlt={meetTheTeamImage?.alt || "Meet the team"}
+      title="Meet The Team"
+      subtitle="Expert Guidance"
+      description="Our experienced team brings together decades of local property knowledge. From first-time buyers to seasoned investors, we have the expertise to guide you through every step of your property journey."
+      ctaText="Contact us"
+      ctaLink="/contact"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+
+  <!-- CTA Banner -->
+  {hasCta && (
+    <CTABanner
+      blockKey="cta"
+      pageContent={pageContent}
+      backgroundType={ctaImage?.url ? "image" : "none"}
+      backgroundSrc={ctaImage?.url}
+      primaryCtaText="Get Started"
+      primaryCtaLink="/contact"
+      secondaryCtaText="Free Valuation"
+      secondaryCtaLink="/valuation"
+    />
+  )}
+</Layout>

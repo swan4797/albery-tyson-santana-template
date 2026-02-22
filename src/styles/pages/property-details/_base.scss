@@ -1,0 +1,17 @@
+// ========================================
+// BASE STYLES
+// Page layout and main content area
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../mixins' as *;
+
+
+.property__details_container {
+  padding: 1em 3em;
+
+  @media (max-width: 540px) {
+    padding: 0.3em;
+  }
+}

@@ -1,0 +1,51 @@
+---
+// ========================================
+// BREADCRUMBS COMPONENT
+// Reusable navigation breadcrumbs
+// ========================================
+
+interface BreadcrumbItem {
+  /** Display label for the breadcrumb */
+  label: string
+  /** URL to link to (omit for current page) */
+  href?: string
+}
+
+interface Props {
+  /** Array of breadcrumb items */
+  items: BreadcrumbItem[]
+  /** Aria label for accessibility */
+  ariaLabel?: string
+}
+
+const {
+  items,
+  ariaLabel = 'Breadcrumb',
+} = Astro.props
+
+// Don't render if no items
+if (!items || items.length === 0) {
+  return null
+}
+---
+
+<nav class="breadcrumbs" aria-label={ariaLabel}>
+  <div class="breadcrumbs__container">
+    <ol class="breadcrumbs__list">
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1
+        const isCurrent = !item.href || isLast
+
+        return (
+          <li class:list={[{ current: isCurrent }]} aria-current={isCurrent ? 'page' : undefined}>
+            {item.href && !isLast ? (
+              <a href={item.href}>{item.label}</a>
+            ) : (
+              <span>{item.label}</span>
+            )}
+          </li>
+        )
+      })}
+    </ol>
+  </div>
+</nav>

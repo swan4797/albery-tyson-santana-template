@@ -1,0 +1,21 @@
+// ========================================
+// HEADER VARIANT: MINIMAL
+// Clean, borderless design for simple pages
+// Transitions to solid on scroll
+// ========================================
+
+@use '../../../tokens/colors' as colors;
+
+.site-header--minimal {
+  // Scrolled state - fade in background
+  &.is-scrolled {
+    --header-border: #{colors.$color-border-light};
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.04);
+  }
+
+  // Logo uses brand color
+  .header__logo-icon,
+  .header__logo-text {
+    color: colors.$color-bg-secondary;
+  }
+}

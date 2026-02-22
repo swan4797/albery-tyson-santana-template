@@ -1,0 +1,434 @@
+// ========================================
+// HEADER BASE STYLES
+// Shared styles for all header variants
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+@use '../../mixins' as *;
+
+// ----------------------------------------
+// LOCAL DESIGN TOKENS
+// Component-specific values not in centralized tokens
+// ----------------------------------------
+
+$z-fixed: 100;
+$container-max-width: 90%;
+
+// Dropdown z-index (used by desktop dropdown, not forwarded)
+$z-dropdown: 200;
+
+// ========================================
+// CSS CUSTOM PROPERTIES
+// Dynamic from Stratos CRM via CSS custom properties
+// These are set inline by the Header component
+// ========================================
+
+.site-header {
+  // Sizing (static - design system constants)
+  --header-height: 9rem;
+  --header-height-scrolled: 5rem;
+  --header-height-mobile: 6rem;
+  --header-height-mobile-scrolled: 4rem;
+  --header-padding-x: 2rem;
+  --header-padding-x-mobile: 1.25rem;
+
+  // Colors (fallback defaults - overridden by inline styles from Header component)
+  // These ensure the header works even without JS or inline styles
+  --header-bg: transparent;
+  --header-border: transparent;
+  --header-text-color: #{colors.$color-text-primary};
+  --header-text-hover: #{colors.$color-primary};
+  --header-scrolled-bg: #{colors.$color-bg-primary-98};
+}
+
+// ========================================
+// HEADER BASE
+// ========================================
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-fixed;
+  font-family: typography.$font-family-base;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  transform: translateY(0);
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+
+  // Non-sticky variant (static positioning)
+  &:not(.site-header--sticky) {
+    position: absolute;
+  }
+
+  // Hidden state - slide up
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  // Prevent hiding when mobile menu is open
+  &.is-menu-open {
+    transform: translateY(0) !important;
+  }
+}
+
+// ========================================
+// LIGHT LOGO MODIFIER
+// Forces logo to be light (for dark backgrounds)
+// ========================================
+
+
+// ========================================
+// CONTAINER
+// ========================================
+
+.header__container {
+  position: relative;
+  z-index: 1000; // Stay above mobile menu overlay
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 var(--header-padding-x);
+  height: var(--header-height);
+  background: transparent; // Inherit header background
+  transition: height 0.3s ease;
+
+  .site-header.is-scrolled & {
+    height: var(--header-height-scrolled);
+  }
+
+  @include mobile-only {
+    height: var(--header-height-mobile);
+    padding: 0 var(--header-padding-x-mobile);
+
+    .site-header.is-scrolled & {
+      height: var(--header-height-mobile-scrolled);
+    }
+  }
+}
+
+// ========================================
+// LOGO
+// ========================================
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.header__logo-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--header-text-color);
+  transition: color 0.3s ease;
+
+  @include mobile-only {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.header__logo-text {
+  font-family: typography.$font-family-heading;
+  font-size: 1.375rem;
+  font-weight: typography.$font-weight-semibold;
+  color: var(--header-text-color);
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+
+  @media (max-width: 480px) {
+    font-size: 1.125rem;
+  }
+}
+
+.header__logo-img {
+  height: 5rem;
+  width: auto;
+  object-fit: contain;
+  transition: height 0.3s ease, filter 0.3s ease;
+
+  // Shrink logo on scroll
+  .site-header.is-scrolled & {
+    height: 3rem;
+  }
+
+  @include mobile-only {
+    height: 5rem;
+
+    .site-header.is-scrolled & {
+      height: 2.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    height: 4rem;
+
+    .site-header.is-scrolled & {
+      height: 2rem;
+    }
+  }
+}
+
+// ========================================
+// DESKTOP NAVIGATION
+// ========================================
+
+.header__nav {
+  display: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  @include lg {
+    display: block;
+  }
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__nav-item {
+  position: relative;
+}
+
+.header__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.95rem;
+  font-weight: typography.$font-weight-regular;
+  color: colors.$color-text-light;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: color 0.2s ease, background 0.2s ease;
+  border: none;
+  background: transparent;
+  font-family: typography.$font-family-base;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+
+  &:hover {
+    color: var(--header-text-hover);
+  }
+
+  &[aria-current="page"] {
+    color: var(--header-text-hover);
+  }
+}
+
+.header__dropdown-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0.7;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+
+  .header__nav-item--has-dropdown:hover &,
+  .header__nav-link--dropdown[aria-expanded="true"] + .header__dropdown & {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+}
+
+// ========================================
+// DESKTOP DROPDOWN
+// ========================================
+
+.header__nav-item--has-dropdown {
+  position: relative;
+
+  &:hover .header__dropdown,
+  &:focus-within .header__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  &:hover .header__nav-link--dropdown,
+  &:focus-within .header__nav-link--dropdown {
+    color: var(--header-text-hover);
+  }
+}
+
+.header__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(0.75rem);
+  padding-top: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  z-index: $z-dropdown;
+
+  // Arrow pointer
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 0.75rem;
+    height: 0.75rem;
+    background: colors.$color-bg-primary;
+    border-left: 1px solid colors.$color-border-light;
+    border-top: 1px solid colors.$color-border-light;
+    border-radius: 0.125rem 0 0 0;
+    z-index: 1;
+  }
+}
+
+.header__dropdown-content {
+  position: relative;
+  background: colors.$color-bg-primary;
+  border: 1px solid colors.$color-border-light;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0.5rem 2rem rgba(0, 0, 0, 0.12),
+    0 0.25rem 0.5rem rgba(0, 0, 0, 0.06);
+  min-width: 15rem;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.header__dropdown-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.1875rem;
+    height: 0;
+    background: colors.$color-primary;
+    border-radius: 0 0.125rem 0.125rem 0;
+    transition: height 0.2s ease;
+  }
+
+  &:hover {
+    background: colors.$color-bg-tertiary;
+    transform: translateX(0.125rem);
+
+    &::before {
+      height: 1.5rem;
+    }
+
+    .header__dropdown-label {
+      color: colors.$color-primary;
+    }
+  }
+
+  &:active {
+    transform: translateX(0.125rem) scale(0.99);
+  }
+}
+
+.header__dropdown-label {
+  font-size: 0.9375rem;
+  font-weight: typography.$font-weight-semibold;
+  color: colors.$color-accent;
+  transition: color 0.2s ease;
+}
+
+.header__dropdown-desc {
+  font-size: 0.8125rem;
+  color: colors.$color-text-secondary;
+  line-height: 1.4;
+}
+
+// ========================================
+// RIGHT ACTIONS
+// ========================================
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header__search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  color: colors.$color-text-light;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &:hover {
+    color: var(--header-text-hover);
+  }
+
+  @include mobile-only {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.header__cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  font-weight: typography.$font-weight-semibold;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  @include md {
+    display: flex;
+  }
+}
+

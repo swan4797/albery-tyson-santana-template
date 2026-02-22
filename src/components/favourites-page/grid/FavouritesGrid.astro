@@ -1,0 +1,20 @@
+---
+// ========================================
+// FAVOURITES GRID
+// Grid layout for favourite cards
+// ========================================
+
+interface Props {
+  class?: string
+}
+
+const { class: className = '' } = Astro.props
+---
+
+<div class:list={['favourites-grid', 'favourites-state--hidden', className]} id="favourites-grid">
+  <slot />
+</div>
+
+<style lang="scss">
+  @use '../../../styles/components/favourites-page/favourites-grid';
+</style>

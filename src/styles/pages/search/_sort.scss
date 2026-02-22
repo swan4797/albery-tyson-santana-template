@@ -1,0 +1,58 @@
+// ========================================
+// SEARCH SORT STYLES
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../mixins' as *;
+
+.search-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: space-between;
+
+  @include sm {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
+.search-sort__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: colors.$color-text-secondary;
+}
+
+.search-sort__select {
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  border: 1px solid colors.$color-border-medium;
+  border-radius: 4px;
+  font-family: typography.$font-family-base;
+  font-size: 0.875rem;
+  color: colors.$color-text-primary;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8A8A' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  transition: all 150ms ease;
+  flex: 1;
+
+  @include sm {
+    flex: none;
+  }
+
+  &:hover {
+    border-color: colors.$color-primary;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: colors.$color-primary;
+    box-shadow: 0 0 0 3px colors.$color-primary-15;
+  }
+}

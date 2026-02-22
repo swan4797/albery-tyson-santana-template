@@ -1,0 +1,144 @@
+---
+// ========================================
+// INTRO SECTION COMPONENT
+// Reusable introductory text block for static pages
+// Centered layout with clean typographic hierarchy
+// ========================================
+
+import type { PageContent } from '../../../lib/pages'
+import { getSectionTitle, getSectionContent } from '../../../lib/pages'
+
+// ----------------------------------------
+// TYPE DEFINITIONS
+// ----------------------------------------
+
+type Alignment = 'center' | 'left'
+type BackgroundVariant = 'white' | 'light' | 'dark'
+
+interface Props {
+  // CMS Integration
+  blockKey?: string
+  pageContent?: PageContent | null
+
+  // Content props
+  title?: string
+  subtitle?: string
+  description?: string
+
+  // Primary CTA
+  ctaText?: string
+  ctaLink?: string
+
+  // Secondary CTA (future-proof)
+  secondaryCtaText?: string
+  secondaryCtaLink?: string
+
+  // Layout options
+  alignment?: Alignment
+  backgroundVariant?: BackgroundVariant
+
+  // Styling options
+  maxWidth?: string
+  topPadding?: boolean
+  bottomPadding?: boolean
+}
+
+// ----------------------------------------
+// COMPONENT PROPS
+// ----------------------------------------
+
+const {
+  // CMS Integration
+  blockKey,
+  pageContent,
+
+  // Content
+  title,
+  subtitle,
+  description,
+
+  // Primary CTA
+  ctaText,
+  ctaLink,
+
+  // Secondary CTA
+  secondaryCtaText,
+  secondaryCtaLink,
+
+  // Layout
+  alignment = 'center',
+  backgroundVariant = 'white',
+
+  // Styling
+  maxWidth = '48rem',
+  topPadding = true,
+  bottomPadding = true,
+} = Astro.props
+
+// ----------------------------------------
+// CMS CONTENT RESOLUTION
+// ----------------------------------------
+
+const cmsTitle = blockKey && pageContent ? getSectionTitle(pageContent, blockKey, title) : title
+const cmsContent = blockKey && pageContent ? getSectionContent(pageContent, blockKey, description) : description
+
+const finalTitle = cmsTitle || title
+const finalDescription = cmsContent || description
+
+// ----------------------------------------
+// CLASS BUILDING
+// ----------------------------------------
+
+const sectionClasses = [
+  'intro-section',
+  `intro-section--${alignment}`,
+  `intro-section--bg-${backgroundVariant}`,
+  !topPadding && 'intro-section--no-top-padding',
+  !bottomPadding && 'intro-section--no-bottom-padding',
+].filter(Boolean).join(' ')
+
+// Check if we have any CTAs
+const hasPrimaryCta = ctaText && ctaLink
+const hasSecondaryCta = secondaryCtaText && secondaryCtaLink
+const hasCtaButtons = hasPrimaryCta || hasSecondaryCta
+---
+
+<section class={sectionClasses}>
+  <div class="intro-section__container reveal-fade-up" style={`--intro-max-width: ${maxWidth};`}>
+    {subtitle && (
+      <span class="intro-section__subtitle">{subtitle}</span>
+    )}
+
+    {finalTitle && (
+      <h2 class="intro-section__title" set:html={finalTitle} />
+    )}
+
+    {finalDescription && (
+      <div class="intro-section__description" set:html={finalDescription} />
+    )}
+
+    {hasCtaButtons && (
+      <div class="intro-section__actions">
+        {hasPrimaryCta && (
+          <a href={ctaLink} class="intro-section__btn intro-section__btn--primary">
+            {ctaText}
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        )}
+
+        {hasSecondaryCta && (
+          <a href={secondaryCtaLink} class="intro-section__btn intro-section__btn--secondary">
+            {secondaryCtaText}
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../../../styles/components/intro-section';
+</style>

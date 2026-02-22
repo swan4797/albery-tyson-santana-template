@@ -1,0 +1,86 @@
+// ========================================
+// HEADER VARIANT: SOLID
+// For standard pages without hero sections
+// Uses brand colors for accents on white background
+// ========================================
+
+@use '../../../tokens/colors' as colors;
+
+.site-header--solid {
+  // Scrolled state - add shadow
+  &.is-scrolled {
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.08);
+  }
+
+  // Logo icon uses brand color
+  .header__logo-icon {
+    color: colors.$color-primary;
+  }
+
+  // Logo text uses brand color
+  .header__logo-text {
+    color: colors.$color-primary;
+  }
+}
+
+// ----------------------------------------
+// SOLID VARIANT: NAV LINK HOVER
+// ----------------------------------------
+
+.site-header--solid {
+  .header__nav-link:hover {
+    background: colors.$color-bg-tertiary;
+    color: colors.$color-text-primary;
+  }
+}
+
+// ----------------------------------------
+// SOLID VARIANT: DROPDOWN HOVER
+// ----------------------------------------
+
+.site-header--solid {
+  .header__nav-item--has-dropdown:hover .header__nav-link--dropdown,
+  .header__nav-item--has-dropdown:focus-within .header__nav-link--dropdown {
+    background: colors.$color-bg-tertiary;
+    color: colors.$color-text-primary;
+  }
+}
+
+// ----------------------------------------
+// SOLID VARIANT: SEARCH BUTTON HOVER
+// ----------------------------------------
+
+.site-header--solid {
+  .header__search-btn:hover {
+    background: colors.$color-bg-tertiary;
+    color: colors.$color-text-primary;
+  }
+}
+
+// ----------------------------------------
+// SOLID VARIANT: CTA BUTTON
+// ----------------------------------------
+
+.site-header--solid {
+  .header__cta {
+    color: colors.$color-text-primary;
+    background: colors.$color-bg-tertiary;
+    border: 1px solid transparent;
+
+    &:hover {
+      background: colors.$color-accent;
+      box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+      transform: translateY(-0.0625rem);
+    }
+  }
+}
+
+// ----------------------------------------
+// SOLID VARIANT: MOBILE TOGGLE HOVER
+// ----------------------------------------
+
+.site-header--solid {
+  .header__mobile-toggle:hover {
+    background: colors.$color-bg-tertiary;
+  }
+}

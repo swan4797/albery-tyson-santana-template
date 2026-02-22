@@ -1,0 +1,201 @@
+---
+// ========================================
+// BRANCH CONTENT BLOCK COMPONENT
+// Three-column editorial layout for Branch pages
+// Supports image/video with captions
+// Integrates with Stratos CRM via blockKey
+// ========================================
+
+import type { PageContent } from '../../../lib/pages'
+import { getSectionTitle, getSectionContent, getSectionImage } from '../../../lib/pages'
+
+type MediaType = 'image' | 'video'
+type Variant = 'default' | 'testimonial'
+
+interface Props {
+  // CMS Integration
+  blockKey?: string
+  pageContent?: PageContent | null
+
+  // Media (fallback if no CMS content)
+  mediaType?: MediaType
+  mediaSrc?: string
+  mediaAlt?: string
+  mediaPoster?: string
+
+  // Secondary media (for stacked layout)
+  secondaryMediaSrc?: string
+  secondaryMediaAlt?: string
+  secondaryMediaType?: MediaType
+
+  // Content (fallback if no CMS content)
+  eyebrow?: string
+  title?: string
+  description?: string
+  ctaText?: string
+  ctaLink?: string
+
+  // Caption below media
+  mediaCaption?: string
+  mediaCaptionSubtext?: string
+
+  // Variant
+  variant?: Variant
+
+  // Quote (for testimonial variant)
+  quote?: string
+  quoteAuthor?: string
+}
+
+const {
+  // CMS props
+  blockKey = '',
+  pageContent = null,
+  // Media props
+  mediaType = 'image',
+  mediaSrc = '',
+  mediaAlt = '',
+  mediaPoster = '',
+  // Secondary media
+  secondaryMediaSrc = '',
+  secondaryMediaAlt = '',
+  secondaryMediaType = 'image',
+  // Content props
+  eyebrow = '',
+  title = '',
+  description = '',
+  ctaText = '',
+  ctaLink = '',
+  // Caption
+  mediaCaption = '',
+  mediaCaptionSubtext = '',
+  // Variant
+  variant = 'default',
+  // Quote
+  quote = '',
+  quoteAuthor = '',
+} = Astro.props
+
+// ========================================
+// CMS CONTENT RESOLUTION
+// ========================================
+
+const cmsTitle = blockKey && pageContent ? getSectionTitle(pageContent, blockKey, title) : title
+const cmsContent = blockKey && pageContent ? getSectionContent(pageContent, blockKey, description) : description
+const cmsImage = blockKey && pageContent ? getSectionImage(pageContent, blockKey) : null
+
+// Resolve final values (CMS takes priority)
+const finalMediaSrc = cmsImage?.url || mediaSrc
+const finalMediaAlt = cmsImage?.alt || mediaAlt
+const finalTitle = cmsTitle || title
+const finalDescription = cmsContent || description
+
+const isTestimonial = variant === 'testimonial'
+const hasSecondaryMedia = !!secondaryMediaSrc
+---
+
+<section class:list={['branch-content-block', { 'branch-content-block--testimonial': isTestimonial }]}>
+  <div class="branch-content-block__container">
+    <div class="branch-content-block__grid">
+      <!-- Left Column: Title or Quote -->
+      <div class="branch-content-block__left">
+        {isTestimonial ? (
+          <>
+            {eyebrow && <span class="branch-content-block__eyebrow">{eyebrow}</span>}
+            {quote && (
+              <blockquote class="branch-content-block__quote">
+                <p>&laquo;{quote}&raquo;</p>
+                {quoteAuthor && <cite class="branch-content-block__author">{quoteAuthor}</cite>}
+              </blockquote>
+            )}
+            {ctaText && (
+              <a href={ctaLink || '#'} class="branch-content-block__link">{ctaText}</a>
+            )}
+          </>
+        ) : (
+          <>
+            {finalTitle && <h2 class="branch-content-block__title" set:html={finalTitle} />}
+          </>
+        )}
+      </div>
+
+      <!-- Middle Column: Description -->
+      {!isTestimonial && finalDescription && (
+        <div class="branch-content-block__middle">
+          <div class="branch-content-block__description" set:html={finalDescription} />
+        </div>
+      )}
+
+      <!-- Right Column: Media -->
+      <div class:list={['branch-content-block__right', { 'branch-content-block__right--stacked': hasSecondaryMedia }]}>
+        {finalMediaSrc && (
+          <div class="branch-content-block__media">
+            {mediaType === 'video' ? (
+              <>
+                <video
+                  class="branch-content-block__video"
+                  poster={mediaPoster || finalMediaSrc.replace('.mp4', '.jpg')}
+                  muted
+                  playsinline
+                >
+                  <source src={finalMediaSrc} type="video/mp4" />
+                </video>
+                <button class="branch-content-block__play" aria-label="Play video">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </button>
+              </>
+            ) : (
+              <img
+                src={finalMediaSrc}
+                alt={finalMediaAlt}
+                class="branch-content-block__image"
+                loading="lazy"
+              />
+            )}
+          </div>
+        )}
+
+        {hasSecondaryMedia && (
+          <div class="branch-content-block__media branch-content-block__media--secondary">
+            {secondaryMediaType === 'video' ? (
+              <>
+                <video
+                  class="branch-content-block__video"
+                  muted
+                  playsinline
+                >
+                  <source src={secondaryMediaSrc} type="video/mp4" />
+                </video>
+                <button class="branch-content-block__play" aria-label="Play video">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </button>
+              </>
+            ) : (
+              <img
+                src={secondaryMediaSrc}
+                alt={secondaryMediaAlt}
+                class="branch-content-block__image"
+                loading="lazy"
+              />
+            )}
+          </div>
+        )}
+
+        {(mediaCaption || mediaCaptionSubtext) && (
+          <div class="branch-content-block__caption">
+            {mediaCaption && <strong>{mediaCaption}</strong>}
+            {mediaCaptionSubtext && <span>{mediaCaptionSubtext}</span>}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../../../styles/components/branches/branch-content-block';
+</style>

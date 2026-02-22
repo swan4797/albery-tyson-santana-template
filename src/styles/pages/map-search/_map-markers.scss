@@ -1,0 +1,79 @@
+// ========================================
+// MAP MARKER STYLES
+// Marker and cluster icon styles
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/effects' as effects;
+
+// ========================================
+// DOT MARKER
+// ========================================
+
+.custom-dot-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.dot-marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid colors.$color-white;
+  box-shadow: effects.$shadow-sm;
+
+  &--sale {
+    background: colors.$color-primary;
+  }
+
+  &--let {
+    background: colors.$color-info;
+  }
+
+  &--featured {
+    background: colors.$color-warning;
+  }
+}
+
+// ========================================
+// CLUSTER ICON
+// ========================================
+
+.custom-cluster-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cluster-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid colors.$color-white;
+  box-shadow: effects.$shadow-md, 0 4px 16px colors.$color-primary-30;
+  background: colors.$color-bg-primary;
+  color: colors.$color-text-light;
+  font-weight: typography.$font-weight-semibold;
+  font-family: typography.$font-family-body;
+
+  &--small {
+    width: 40px;
+    height: 40px;
+    font-size: typography.$font-size-sm;
+  }
+
+  &--medium {
+    width: 44px;
+    height: 44px;
+    font-size: typography.$font-size-sm;
+  }
+
+  &--large {
+    width: 48px;
+    height: 48px;
+    font-size: typography.$font-size-xs;
+  }
+}

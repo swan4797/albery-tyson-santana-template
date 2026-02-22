@@ -1,0 +1,285 @@
+// ========================================
+// SCROLL REVEAL ANIMATIONS
+// Intersection Observer triggered animations
+// ========================================
+
+@use 'keyframes';
+
+// ----------------------------------------
+// ANIMATION VARIABLES
+// ----------------------------------------
+
+$reveal-duration: 0.7s;
+$reveal-duration-fast: 0.5s;
+$reveal-duration-slow: 0.9s;
+$reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+$reveal-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// ----------------------------------------
+// BASE REVEAL STATE
+// Elements start hidden, animate when [data-revealed]
+// ----------------------------------------
+
+// Fade up (most common)
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Fade in (simple)
+.reveal-fade {
+  opacity: 0;
+  transition: opacity $reveal-duration $reveal-easing;
+  will-change: opacity;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+  }
+}
+
+// Fade down
+.reveal-fade-down {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Fade left (from right)
+.reveal-fade-left {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Fade right (from left)
+.reveal-fade-right {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Scale up
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing-bounce;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Scale up with movement
+.reveal-scale-up {
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+// Blur in
+.reveal-blur {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    filter $reveal-duration $reveal-easing;
+  will-change: opacity, filter;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+// Blur in with movement
+.reveal-blur-up {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(20px);
+  transition:
+    opacity $reveal-duration $reveal-easing,
+    filter $reveal-duration $reveal-easing,
+    transform $reveal-duration $reveal-easing;
+  will-change: opacity, filter, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+// ----------------------------------------
+// IMAGE REVEAL
+// ----------------------------------------
+
+.reveal-image {
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity $reveal-duration-slow $reveal-easing,
+    transform $reveal-duration-slow $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ----------------------------------------
+// STAGGER CHILDREN
+// Apply to parent, children animate in sequence
+// ----------------------------------------
+
+.reveal-stagger {
+  > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.5s $reveal-easing,
+      transform 0.5s $reveal-easing;
+    will-change: opacity, transform;
+  }
+
+  &[data-revealed="true"] > * {
+    opacity: 1;
+    transform: translateY(0);
+
+    @for $i from 1 through 12 {
+      &:nth-child(#{$i}) {
+        transition-delay: #{($i - 1) * 0.08}s;
+      }
+    }
+  }
+}
+
+// Stagger for grid items (faster)
+.reveal-stagger-fast {
+  > * {
+    opacity: 0;
+    transform: translateY(15px);
+    transition:
+      opacity 0.4s $reveal-easing,
+      transform 0.4s $reveal-easing;
+    will-change: opacity, transform;
+  }
+
+  &[data-revealed="true"] > * {
+    opacity: 1;
+    transform: translateY(0);
+
+    @for $i from 1 through 20 {
+      &:nth-child(#{$i}) {
+        transition-delay: #{($i - 1) * 0.05}s;
+      }
+    }
+  }
+}
+
+// ----------------------------------------
+// DELAY MODIFIERS
+// ----------------------------------------
+
+.reveal-delay-100 { transition-delay: 0.1s !important; }
+.reveal-delay-200 { transition-delay: 0.2s !important; }
+.reveal-delay-300 { transition-delay: 0.3s !important; }
+.reveal-delay-400 { transition-delay: 0.4s !important; }
+.reveal-delay-500 { transition-delay: 0.5s !important; }
+
+// ----------------------------------------
+// DURATION MODIFIERS
+// ----------------------------------------
+
+.reveal-fast {
+  transition-duration: $reveal-duration-fast !important;
+}
+
+.reveal-slow {
+  transition-duration: $reveal-duration-slow !important;
+}
+
+// ----------------------------------------
+// SECTION REVEAL
+// For full section animations
+// ----------------------------------------
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity $reveal-duration-slow $reveal-easing,
+    transform $reveal-duration-slow $reveal-easing;
+  will-change: opacity, transform;
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ----------------------------------------
+// REDUCED MOTION SUPPORT
+// ----------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="reveal-"] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .reveal-stagger > *,
+  .reveal-stagger-fast > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

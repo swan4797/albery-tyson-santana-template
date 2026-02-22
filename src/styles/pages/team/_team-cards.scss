@@ -1,0 +1,259 @@
+// ========================================
+// TEAM CARD STYLES
+// Two-column testimonial layout
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/effects' as effects;
+@use '../../mixins' as *;
+
+// ========================================
+// CARD BASE
+// ========================================
+
+.team-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: colors.$color-bg-secondary;
+  border: 1px solid colors.$color-border-light;
+  overflow: hidden;
+  font-family: typography.$font-family-body;
+  transition: transform effects.$transition-base, box-shadow effects.$transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: effects.$shadow-lg;
+  }
+
+  // Featured variant
+  &--featured {
+    border-color: colors.$color-primary-20;
+
+    &:hover {
+      border-color: colors.$color-primary-30;
+    }
+  }
+
+  // Responsive: Stack on small screens
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ========================================
+// IMAGE COLUMN
+// ========================================
+
+.team-card__image-col {
+  position: relative;
+  min-height: 16rem;
+
+  @media (max-width: 600px) {
+    min-height: 14rem;
+  }
+}
+
+.team-card__image-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: colors.$color-bg-tertiary;
+}
+
+.team-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform effects.$transition-slow;
+
+  .team-card:hover & {
+    transform: scale(1.05);
+  }
+}
+
+// ========================================
+// CONTENT COLUMN
+// ========================================
+
+.team-card__content-col {
+  display: flex;
+  flex-direction: column;
+  padding: spacing.$space-5;
+  background: colors.$color-bg-secondary;
+
+  @media (max-width: 600px) {
+    padding: spacing.$space-4;
+  }
+}
+
+// ========================================
+// QUOTE ICON
+// ========================================
+
+.team-card__quote {
+  margin-bottom: spacing.$space-3;
+
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: colors.$color-primary;
+    opacity: 0.6;
+  }
+}
+
+// ========================================
+// HEADING (Job Title)
+// ========================================
+
+.team-card__heading {
+  font-family: typography.$font-family-heading;
+  font-size: 1.125rem;
+  font-weight: typography.$font-weight-medium;
+  color: colors.$color-text-primary;
+  margin: 0 0 spacing.$space-3 0;
+  line-height: typography.$line-height-tight;
+  letter-spacing: -0.01em;
+}
+
+// ========================================
+// TESTIMONIAL TEXT (Bio)
+// ========================================
+
+.team-card__text {
+  font-size: 0.9375rem;
+  color: colors.$color-text-primary;
+  line-height: typography.$line-height-relaxed;
+  margin: 0;
+  flex: 1;
+
+  // Clamp to 4 lines
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ========================================
+// ATTRIBUTION SECTION
+// ========================================
+
+.team-card__attribution {
+  display: flex;
+  align-items: center;
+  gap: spacing.$space-3;
+  margin-top: spacing.$space-4;
+  padding-top: spacing.$space-4;
+  border-top: 1px solid colors.$color-border-light;
+}
+
+.team-card__avatar {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid colors.$color-bg-secondary;
+  box-shadow: effects.$shadow-sm;
+}
+
+.team-card__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$space-1;
+}
+
+// ========================================
+// STAR RATING
+// ========================================
+
+.team-card__rating {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.team-card__star {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: colors.$color-border-light;
+
+  &--filled {
+    color: colors.$color-warning;
+  }
+}
+
+// ========================================
+// NAME
+// ========================================
+
+.team-card__name {
+  font-size: 0.875rem;
+  font-weight: typography.$font-weight-semibold;
+  color: colors.$color-text-primary;
+}
+
+// ========================================
+// CONTACT LINKS
+// ========================================
+
+.team-card__links {
+  display: flex;
+  gap: spacing.$space-2;
+  margin-top: spacing.$space-4;
+}
+
+.team-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: colors.$color-text-muted;
+  background: colors.$color-bg-tertiary;
+  transition: color effects.$transition-fast, background effects.$transition-fast;
+
+  &:hover {
+    color: colors.$color-primary;
+    background: colors.$color-primary-10;
+  }
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+// ========================================
+// ALTERNATING PATTERN SUPPORT
+// ========================================
+
+:global(.team-card--reversed) {
+  grid-template-columns: 1.2fr 1fr;
+
+  .team-card__image-col {
+    order: 2;
+  }
+
+  .team-card__content-col {
+    order: 1;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+
+    .team-card__image-col {
+      order: 1;
+    }
+
+    .team-card__content-col {
+      order: 2;
+    }
+  }
+}

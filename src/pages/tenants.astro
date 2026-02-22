@@ -1,0 +1,132 @@
+---
+// ========================================
+// TENANTS PAGE
+// Services page for property tenants
+// Dynamic content from Stratos CRM
+// ========================================
+
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import IntroSection from '../components/static-page/layouts/IntroSection.astro'
+import ContentBlock from '../components/static-page/layouts/ContentBlock.astro'
+import CTABanner from '../components/static-page/layouts/CTABanner.astro'
+
+// Page content utilities
+import {
+  getPageContent,
+  hasSection,
+  getSectionTitle,
+  getSectionContent,
+  getSectionImage,
+  getHeroImage,
+} from '../lib/pages'
+
+// Fetch tenants page content from Stratos CRM
+const pageContent = await getPageContent('tenants')
+
+// Get hero image from CMS
+const heroImage = getHeroImage(pageContent)
+
+const pageTitle = pageContent?.page_title || 'Renting a Property'
+const pageDescription = 'Find your perfect rental home with our expert help. Quality properties and excellent tenant support.'
+
+// Check which sections exist in CMS
+const hasHowToRent = hasSection(pageContent, 'how_to_rent')
+const hasWhatYouNeed = hasSection(pageContent, 'what_you_need')
+const hasTenantFaqs = hasSection(pageContent, 'tenant_faqs')
+const hasCta = hasSection(pageContent, 'cta')
+
+// Get section images
+const howToRentImage = getSectionImage(pageContent, 'how_to_rent')
+const whatYouNeedImage = getSectionImage(pageContent, 'what_you_need')
+const tenantFaqsImage = getSectionImage(pageContent, 'tenant_faqs')
+const ctaImage = getSectionImage(pageContent, 'cta')
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <!-- Hero Section -->
+  <Hero
+    headline={pageTitle}
+    description={pageContent?.content || "Discover quality rental properties and enjoy excellent support throughout your tenancy."}
+    ctaText="View Rentals"
+    ctaLink="/search?listing_type=let"
+    backgroundType="image"
+    backgroundSrc={heroImage?.url || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1920&q=80"}
+    overlayOpacity="dark"
+    showPhoneButton={false}
+    showScrollIndicator={false}
+  />
+
+  <!-- Intro Section -->
+  <IntroSection
+    title="Your Rental Journey Starts Here"
+    subtitle="Tenant Services"
+    description="Looking for a rental property should be an exciting experience, not a stressful one. We make the process straightforward, with clear information about every property and a simple, transparent application process."
+    ctaText="Start searching"
+    ctaLink="/search?listing_type=let"
+  />
+
+  <!-- Content Blocks - Alternating Layout -->
+  {hasHowToRent && (
+    <ContentBlock
+      blockKey="how_to_rent"
+      pageContent={pageContent}
+      mediaSrc={howToRentImage?.url || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80"}
+      mediaAlt={howToRentImage?.alt || "How to rent"}
+      title="How To Rent"
+      subtitle="Simple Process"
+      description="Looking for a rental property should be an exciting experience, not a stressful one. We make the process straightforward, with clear information about every property and a simple, transparent application process."
+      ctaText="Start searching"
+      ctaLink="/search?listing_type=let"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+
+  {hasWhatYouNeed && (
+    <ContentBlock
+      blockKey="what_you_need"
+      pageContent={pageContent}
+      mediaSrc={whatYouNeedImage?.url || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80"}
+      mediaAlt={whatYouNeedImage?.alt || "What you need"}
+      title="What You'll Need"
+      subtitle="Be Prepared"
+      description="Verified, quality properties. Flexible viewing times. Clear, upfront costs. Fast application processing. Dedicated tenant support. 24/7 emergency contact. All our rental properties meet high standards."
+      ctaText="Learn more"
+      ctaLink="/contact"
+      imagePosition="right"
+      overlayStrength="light"
+      textBackground="#f9f9f9"
+    />
+  )}
+
+  <!-- CTA Banner -->
+  {hasCta && (
+    <CTABanner
+      blockKey="cta"
+      pageContent={pageContent}
+      backgroundType={ctaImage?.url ? "image" : "none"}
+      backgroundSrc={ctaImage?.url}
+      primaryCtaText="View Rentals"
+      primaryCtaLink="/search?listing_type=let"
+      secondaryCtaText="Register Interest"
+      secondaryCtaLink="/contact"
+    />
+  )}
+
+  {hasTenantFaqs && (
+    <ContentBlock
+      blockKey="tenant_faqs"
+      pageContent={pageContent}
+      mediaSrc={tenantFaqsImage?.url || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80"}
+      mediaAlt={tenantFaqsImage?.alt || "Tenant support"}
+      title="Dedicated Support"
+      subtitle="We're Here For You"
+      description="Once you've found your home, our dedicated team is here to support you throughout your tenancy, responding quickly to any queries or maintenance issues. We've streamlined the rental process to get you into your new home as quickly as possible."
+      ctaText="Contact us"
+      ctaLink="/contact"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+</Layout>

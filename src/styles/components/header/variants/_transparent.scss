@@ -1,0 +1,151 @@
+// ========================================
+// HEADER VARIANT: TRANSPARENT
+// For pages with hero sections - overlays content
+// ========================================
+
+@use '../../../tokens/colors' as colors;
+
+.site-header--transparent {
+  --header-text-color: #{colors.$color-text-light-90};
+  --header-text-hover: #{colors.$color-text-light};
+  --header-bg: transparent;
+  --header-border: transparent;
+
+  // Menu open state - switch to solid with brand accents
+  &.is-menu-open {
+    --header-bg: #{colors.$color-bg-primary};
+    --header-border: #{colors.$color-border-light};
+    --header-text-color: #{colors.$color-text-primary};
+    --header-text-hover: #{colors.$color-primary};
+
+    .header__logo-icon,
+    .header__logo-text {
+      color: colors.$color-primary;
+    }
+  }
+
+  // Scrolled state - solid background with blur and brand accents
+  &.is-scrolled {
+    --header-bg: var(--header-scrolled-bg, #{colors.$color-bg-primary-98});
+    --header-border: #{colors.$color-border-light};
+    --header-text-color: #{colors.$color-text-primary};
+    --header-text-hover: #{colors.$color-primary};
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.08);
+
+    .header__logo-icon,
+    .header__logo-text {
+      color: colors.$color-primary;
+    }
+  }
+
+  // Blur effect when scrolled (controlled by data attribute)
+  &[data-scrolled-blur="true"].is-scrolled {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+// ----------------------------------------
+// TRANSPARENT VARIANT: NAV LINK HOVER
+// ----------------------------------------
+
+.site-header--transparent:not(.is-scrolled):not(.is-menu-open) {
+  .header__nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: colors.$color-text-primary;
+  }
+}
+
+.site-header--transparent.is-scrolled,
+.site-header--transparent.is-menu-open {
+  .header__nav-link:hover {
+    background: colors.$color-bg-primary;
+  }
+}
+
+// ----------------------------------------
+// TRANSPARENT VARIANT: DROPDOWN HOVER
+// ----------------------------------------
+
+.site-header--transparent:not(.is-scrolled):not(.is-menu-open) {
+  .header__nav-item--has-dropdown:hover .header__nav-link--dropdown,
+  .header__nav-item--has-dropdown:focus-within .header__nav-link--dropdown {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.site-header--transparent.is-scrolled {
+  .header__nav-item--has-dropdown:hover .header__nav-link--dropdown,
+  .header__nav-item--has-dropdown:focus-within .header__nav-link--dropdown {
+    background: colors.$color-bg-primary;
+  }
+}
+
+// ----------------------------------------
+// TRANSPARENT VARIANT: SEARCH BUTTON HOVER
+// ----------------------------------------
+
+.site-header--transparent:not(.is-scrolled):not(.is-menu-open) {
+  .header__search-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.site-header--transparent.is-scrolled,
+.site-header--transparent.is-menu-open {
+  .header__search-btn:hover {
+    background: colors.$color-bg-primary;
+  }
+}
+
+// ----------------------------------------
+// TRANSPARENT VARIANT: CTA BUTTON
+// ----------------------------------------
+
+.site-header--transparent:not(.is-scrolled):not(.is-menu-open) {
+  .header__cta {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: colors.$color-text-light;
+    border: 1px solid colors.$color-text-light-25;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: colors.$color-text-light-40;
+      transform: translateY(-0.0625rem);
+    }
+  }
+}
+
+.site-header--transparent.is-scrolled,
+.site-header--transparent.is-menu-open {
+  .header__cta {
+    color: colors.$color-text-light;
+    background: colors.$color-primary;
+    border: 1px solid transparent;
+
+    &:hover {
+      background: colors.$color-primary-dark;
+      box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+      transform: translateY(-0.0625rem);
+    }
+  }
+}
+
+// ----------------------------------------
+// TRANSPARENT VARIANT: MOBILE TOGGLE HOVER
+// ----------------------------------------
+
+.site-header--transparent:not(.is-scrolled):not(.is-menu-open) {
+  .header__mobile-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.site-header--transparent.is-scrolled,
+.site-header--transparent.is-menu-open {
+  .header__mobile-toggle:hover {
+    background: colors.$color-bg-tertiary;
+  }
+}

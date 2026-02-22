@@ -1,0 +1,524 @@
+// ========================================
+// TEAM PAGE LAYOUT STYLES
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/effects' as effects;
+@use '../../mixins' as *;
+
+// ========================================
+// PAGE LAYOUT
+// ========================================
+
+.team-page {
+  font-family: typography.$font-family-body;
+  min-height: 100vh;
+}
+
+// ========================================
+// HERO SECTION
+// ========================================
+
+.team-hero {
+  padding: clamp(100px, 12vw, 140px) 0 clamp(40px, 6vw, 60px);
+  text-align: center;
+}
+
+.team-hero__container {
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.team-hero__title {
+  font-family: typography.$font-family-heading;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: typography.$font-weight-regular;
+  color: colors.$color-text-primary;
+  margin: 0 0 spacing.$space-4 0;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.team-hero__subtitle {
+  font-family: typography.$font-family-body;
+  font-size: 1.05rem;
+  font-weight: typography.$font-weight-regular;
+  color: colors.$color-text-primary;
+  margin: 0 auto;
+  line-height: typography.$line-height-relaxed;
+  max-width: 520px;
+}
+
+.team-hero__divider {
+  margin-top: spacing.$space-8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.team-hero__icon {
+  width: 2rem;
+  height: 2rem;
+  color: colors.$color-primary;
+  opacity: 0.5;
+}
+
+// ========================================
+// TEAM SECTION
+// ========================================
+
+.team-section {
+  padding: clamp(40px, 6vw, 80px) 0;
+  background: colors.$color-bg-secondary;
+}
+
+.team-section__container {
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+// ========================================
+// TEAM GRID
+// ========================================
+
+.team-grid {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$space-8;
+  align-items: center;
+  width: 100%;
+}
+
+// ----------------------------------------
+// FEATURED GRID
+// ----------------------------------------
+
+.team-grid__featured {
+  display: grid;
+  width: 100%;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, 1fr);
+  gap: spacing.$space-5;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ----------------------------------------
+// REGULAR GRID
+// ----------------------------------------
+
+.team-grid__regular {
+  display: grid;
+  width: 100%;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, 1fr);
+  gap: spacing.$space-5;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ----------------------------------------
+// GAP MODIFIERS
+// ----------------------------------------
+
+.team-grid__featured--gap-sm,
+.team-grid__regular--gap-sm {
+  gap: spacing.$space-4;
+}
+
+.team-grid__featured--gap-md,
+.team-grid__regular--gap-md {
+  gap: spacing.$space-5;
+}
+
+.team-grid__featured--gap-lg,
+.team-grid__regular--gap-lg {
+  gap: spacing.$space-6;
+}
+
+// ----------------------------------------
+// EMPTY STATE
+// ----------------------------------------
+
+.team-grid__empty {
+  text-align: center;
+  padding: clamp(60px, 10vw, 100px) spacing.$space-6;
+  background: colors.$color-bg-tertiary;
+  border: 1px solid colors.$color-border-light;
+  width: 100%;
+  grid-column: 1 / -1;
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+    color: colors.$color-text-primary;
+  }
+}
+
+// ========================================
+// EDITORIAL GRID VARIANT
+// Alternating image-first / text-first rows
+// ========================================
+
+.team-grid--editorial {
+  :global(.team-grid) {
+    display: flex;
+    flex-direction: column;
+    gap: spacing.$space-6;
+  }
+
+  :global(.team-grid__featured),
+  :global(.team-grid__regular) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: spacing.$space-5;
+    max-width: 100%;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      gap: spacing.$space-5;
+    }
+  }
+
+  // ----------------------------------------
+  // ALTERNATING ROW PATTERN
+  // ----------------------------------------
+
+  :global(.team-grid__regular),
+  :global(.team-grid__featured) {
+    // Card 1 (left): Image-dominant layout
+    :global(.team-card:nth-child(4n + 1)) {
+      grid-template-columns: 1.4fr 1fr;
+
+      :global(.team-card__image-col) {
+        min-height: 20rem;
+      }
+
+      :global(.team-card__content-col) {
+      }
+    }
+
+    // Card 2 (right): Text-dominant layout
+    :global(.team-card:nth-child(4n + 2)) {
+      grid-template-columns: 1fr 1fr;
+
+      :global(.team-card__image-col) {
+        min-height: 16rem;
+        order: 2;
+      }
+
+      :global(.team-card__content-col) {
+        order: 1;
+        border-right: 1px solid colors.$color-border-light;
+      }
+    }
+
+    // Card 3 (left): Text-dominant layout
+    :global(.team-card:nth-child(4n + 3)) {
+      grid-template-columns: 1fr 1fr;
+
+      :global(.team-card__image-col) {
+        min-height: 16rem;
+        order: 2;
+      }
+
+      :global(.team-card__content-col) {
+        order: 1;
+      }
+    }
+
+    // Card 4 (right): Image-dominant layout
+    :global(.team-card:nth-child(4n + 4)),
+    :global(.team-card:nth-child(4n)) {
+      grid-template-columns: 1fr 1.4fr;
+
+      :global(.team-card__image-col) {
+        min-height: 20rem;
+        order: 2;
+      }
+
+      :global(.team-card__content-col) {
+        order: 1;
+      }
+    }
+
+    // Mobile: Reset to standard stacked layout
+    @media (max-width: 900px) {
+      :global(.team-card) {
+        grid-template-columns: 1fr !important;
+
+        :global(.team-card__image-col) {
+          order: 1 !important;
+          min-height: 14rem !important;
+        }
+
+        :global(.team-card__content-col) {
+          order: 2 !important;
+        }
+      }
+    }
+  }
+
+  :global(.team-grid__featured) {
+    margin-bottom: spacing.$space-4;
+
+    :global(.team-card) {
+      border-color: colors.$color-primary-10;
+
+      &:hover {
+        border-color: colors.$color-primary-20;
+      }
+    }
+  }
+}
+
+// ========================================
+// CTA CARD (Within Grid)
+// ========================================
+
+.team-cta-card {
+  margin-top: spacing.$space-6;
+  max-width: calc(50% - #{spacing.$space-3});
+  background: colors.$color-bg-primary;
+  overflow: hidden;
+  transition: transform effects.$transition-base, box-shadow effects.$transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: effects.$shadow-lg;
+  }
+
+  @media (max-width: 900px) {
+    max-width: 100%;
+  }
+}
+
+.team-cta-card__content {
+  padding: spacing.$space-8;
+
+  @media (max-width: 768px) {
+    padding: spacing.$space-6;
+  }
+}
+
+.team-cta-card__title {
+  font-family: typography.$font-family-heading;
+  font-size: 1.625rem;
+  font-weight: typography.$font-weight-regular;
+  color: colors.$color-text-light;
+  margin: 0 0 spacing.$space-3 0;
+  letter-spacing: -0.02em;
+}
+
+.team-cta-card__text {
+  font-size: 1rem;
+  color: colors.$color-text-light-90;
+  line-height: typography.$line-height-relaxed;
+  margin: 0 0 spacing.$space-6 0;
+}
+
+.team-cta-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.$space-2;
+  font-family: typography.$font-family-body;
+  font-size: 0.9375rem;
+  font-weight: typography.$font-weight-semibold;
+  color: colors.$color-text-primary;
+  padding: spacing.$space-3 spacing.$space-5;
+  text-decoration: none;
+  transition: background effects.$transition-fast, transform effects.$transition-fast;
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: transform effects.$transition-fast;
+  }
+
+  &:hover {
+    background: colors.$color-bg-tertiary;
+
+    svg {
+      transform: translateX(4px);
+    }
+  }
+}
+
+// ========================================
+// CONTACT CTA SECTION
+// ========================================
+
+.team-contact {
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+
+.team-contact__container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.team-contact__content {
+  text-align: center;
+}
+
+.team-contact__label {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: typography.$font-weight-semibold;
+  color: colors.$color-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: spacing.$space-4;
+}
+
+.team-contact__title {
+  font-family: typography.$font-family-heading;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: typography.$font-weight-regular;
+  color: colors.$color-text-primary;
+  margin: 0 0 spacing.$space-4 0;
+  letter-spacing: -0.02em;
+}
+
+.team-contact__text {
+  font-size: 1.05rem;
+  color: colors.$color-text-primary;
+  line-height: typography.$line-height-relaxed;
+  margin: 0 0 spacing.$space-6 0;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.team-contact__actions {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$space-3;
+  align-items: center;
+
+  @media (min-width: 480px) {
+    flex-direction: row;
+    justify-content: center;
+    gap: spacing.$space-4;
+  }
+}
+
+.team-contact__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.25rem;
+  padding: 0 spacing.$space-6;
+  font-family: typography.$font-family-body;
+  font-size: 0.9375rem;
+  font-weight: typography.$font-weight-semibold;
+  text-decoration: none;
+  transition: all effects.$transition-fast;
+
+  @media (max-width: 479px) {
+    width: 100%;
+  }
+
+  &--primary {
+    background: colors.$color-bg-primary;
+    color: colors.$color-text-light;
+
+    &:hover {
+      background: colors.$color-primary-dark;
+      transform: translateY(-2px);
+      box-shadow: effects.$shadow-lg;
+    }
+  }
+
+  &--secondary {
+    background: colors.$color-bg-secondary;
+    color: colors.$color-text-primary;
+    border: 1.5px solid colors.$color-border-light;
+
+    &:hover {
+      border-color: colors.$color-primary;
+      color: colors.$color-primary;
+    }
+  }
+}
+
+// ========================================
+// LEGACY SUPPORT
+// ========================================
+
+.team-header {
+  @extend .team-hero;
+}
+
+.team-header__content {
+  @extend .team-hero__container;
+}
+
+.team-header__title {
+  @extend .team-hero__title;
+}
+
+.team-header__subtitle {
+  @extend .team-hero__subtitle;
+}
+
+.team-stats {
+  display: none;
+}
+
+.stat-card,
+.stat-item {
+  display: none;
+}
+
+.team-cta {
+  @extend .team-contact;
+}
+
+.team-cta__container {
+  @extend .team-contact__container;
+}
+
+.team-cta__content {
+  @extend .team-contact__content;
+}
+
+.team-cta__title {
+  @extend .team-contact__title;
+}
+
+.team-cta__text {
+  @extend .team-contact__text;
+}
+
+.team-cta__actions {
+  @extend .team-contact__actions;
+}
+
+.team-cta__btn {
+  @extend .team-contact__btn;
+
+  &--primary {
+    @extend .team-contact__btn--primary;
+  }
+
+  &--secondary {
+    @extend .team-contact__btn--secondary;
+  }
+}
+
+.team-section__header,
+.team-section__title,
+.team-section__subtitle {
+  display: none;
+}

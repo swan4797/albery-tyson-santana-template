@@ -1,0 +1,153 @@
+// ========================================
+// MAP CONTAINER STYLES
+// Main map search layout container
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/effects' as effects;
+
+// ========================================
+// MAIN CONTAINER
+// ========================================
+
+.map-search-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: relative;
+
+  &--sidebar-right {
+    flex-direction: row-reverse;
+  }
+}
+
+// ========================================
+// MAP VIEW
+// ========================================
+
+.map-view {
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+// ========================================
+// LOADING OVERLAY
+// ========================================
+
+.map-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+// ========================================
+// EMPTY STATE
+// ========================================
+
+.map-empty-state {
+  text-align: center;
+  padding: spacing.$space-12 spacing.$space-6;
+  border: 1px dashed colors.$color-border-light;
+
+  .empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto spacing.$space-4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    svg {
+      width: 32px;
+      height: 32px;
+      color: colors.$color-text-primary;
+    }
+  }
+
+  .empty-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: typography.$font-weight-semibold;
+    color: colors.$color-text-primary;
+  }
+
+  .empty-hint {
+    margin: spacing.$space-2 0 0 0;
+    font-size: typography.$font-size-sm;
+    color: colors.$color-text-muted;
+  }
+}
+
+// ========================================
+// LOADING STATE
+// ========================================
+
+.map-loading-state {
+  display: flex;
+  align-items: center;
+  gap: spacing.$space-2;
+  color: colors.$color-text-secondary;
+  font-size: typography.$font-size-sm;
+
+  .spinner-icon {
+    width: 20px;
+    height: 20px;
+    animation: map-spin 1s linear infinite;
+  }
+}
+
+@keyframes map-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ========================================
+// SIDEBAR HEADER
+// ========================================
+
+.map-sidebar-header {
+  padding: spacing.$space-5 spacing.$space-6;
+  border-bottom: 1px solid colors.$color-border-light;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .count-text {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: typography.$font-weight-semibold;
+    color: colors.$color-text-primary;
+
+    strong {
+      color: colors.$color-primary;
+    }
+  }
+
+  .price-summary {
+    margin: spacing.$space-1 0 0 0;
+    font-size: typography.$font-size-sm;
+    color: colors.$color-text-secondary;
+  }
+}

@@ -1,0 +1,266 @@
+// ========================================
+// ANIMATION UTILITIES
+// Onload and instant animation classes
+// ========================================
+
+@use 'keyframes';
+
+// ----------------------------------------
+// ANIMATION VARIABLES
+// ----------------------------------------
+
+$anim-duration: 0.6s;
+$anim-duration-fast: 0.4s;
+$anim-duration-slow: 0.8s;
+$anim-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+// ----------------------------------------
+// ONLOAD ANIMATIONS
+// Auto-play on page load
+// ----------------------------------------
+
+.onload-fade-in {
+  animation: fade-in $anim-duration $anim-easing both;
+}
+
+.onload-fade-up {
+  animation: fade-in-up $anim-duration $anim-easing both;
+}
+
+.onload-fade-down {
+  animation: fade-in-down $anim-duration $anim-easing both;
+}
+
+.onload-fade-left {
+  animation: fade-in-left $anim-duration $anim-easing both;
+}
+
+.onload-fade-right {
+  animation: fade-in-right $anim-duration $anim-easing both;
+}
+
+.onload-scale {
+  animation: scale-in $anim-duration $anim-easing both;
+}
+
+.onload-blur {
+  animation: blur-in $anim-duration $anim-easing both;
+}
+
+// ----------------------------------------
+// HERO ANIMATIONS
+// Specifically for hero sections
+// ----------------------------------------
+
+.hero-title {
+  animation: fade-in-up 0.8s $anim-easing 0.1s both;
+}
+
+.hero-subtitle {
+  animation: fade-in-up 0.8s $anim-easing 0.25s both;
+}
+
+.hero-cta {
+  animation: fade-in-up 0.8s $anim-easing 0.4s both;
+}
+
+.hero-image {
+  animation: image-reveal 1s $anim-easing 0.2s both;
+}
+
+// ----------------------------------------
+// STAGGER DELAY CLASSES
+// For sequenced onload animations
+// ----------------------------------------
+
+.anim-delay-1 { animation-delay: 0.1s; }
+.anim-delay-2 { animation-delay: 0.2s; }
+.anim-delay-3 { animation-delay: 0.3s; }
+.anim-delay-4 { animation-delay: 0.4s; }
+.anim-delay-5 { animation-delay: 0.5s; }
+.anim-delay-6 { animation-delay: 0.6s; }
+.anim-delay-7 { animation-delay: 0.7s; }
+.anim-delay-8 { animation-delay: 0.8s; }
+
+// ----------------------------------------
+// DURATION MODIFIERS
+// ----------------------------------------
+
+.anim-fast {
+  animation-duration: $anim-duration-fast !important;
+}
+
+.anim-slow {
+  animation-duration: $anim-duration-slow !important;
+}
+
+// ----------------------------------------
+// HOVER ANIMATIONS (Enhanced)
+// ----------------------------------------
+
+.hover-lift {
+  transition:
+    transform 0.3s $anim-easing,
+    box-shadow 0.3s $anim-easing;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 10px 30px -10px rgba(0, 0, 0, 0.15),
+      0 4px 10px -4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.hover-lift-sm {
+  transition:
+    transform 0.25s $anim-easing,
+    box-shadow 0.25s $anim-easing;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.hover-scale {
+  transition: transform 0.3s $anim-easing;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+
+.hover-scale-sm {
+  transition: transform 0.25s $anim-easing;
+
+  &:hover {
+    transform: scale(1.015);
+  }
+}
+
+.hover-brightness {
+  transition: filter 0.3s $anim-easing;
+
+  &:hover {
+    filter: brightness(1.05);
+  }
+}
+
+// ----------------------------------------
+// IMAGE HOVER EFFECTS
+// ----------------------------------------
+
+.img-hover-zoom {
+  overflow: hidden;
+
+  img,
+  .img-hover-zoom__img {
+    transition: transform 0.5s $anim-easing;
+  }
+
+  &:hover {
+    img,
+    .img-hover-zoom__img {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.img-hover-zoom-slow {
+  overflow: hidden;
+
+  img {
+    transition: transform 0.8s $anim-easing;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+// ----------------------------------------
+// BUTTON ANIMATIONS
+// ----------------------------------------
+
+.btn-animate {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s $anim-easing,
+    box-shadow 0.25s $anim-easing;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ----------------------------------------
+// LINK UNDERLINE ANIMATIONS
+// ----------------------------------------
+
+.link-underline {
+  position: relative;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s $anim-easing;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+.link-underline-reverse {
+  position: relative;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s $anim-easing;
+  }
+
+  &:hover::after {
+    width: 0;
+  }
+}
+
+// ----------------------------------------
+// REDUCED MOTION SUPPORT
+// ----------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="onload-"],
+  [class*="hero-"] {
+    animation: none !important;
+  }
+
+  [class*="hover-"],
+  [class*="img-hover-"],
+  .btn-animate,
+  .link-underline,
+  .link-underline-reverse {
+    transition: none !important;
+
+    &::after {
+      transition: none !important;
+    }
+  }
+}

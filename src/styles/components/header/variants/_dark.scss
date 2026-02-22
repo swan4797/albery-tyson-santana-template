@@ -1,0 +1,22 @@
+// ========================================
+// HEADER VARIANT: DARK
+// For pages with dark backgrounds
+// Light text on dark background
+// ========================================
+
+@use '../../../tokens/colors' as colors;
+
+.site-header--dark {
+  // Scrolled state - subtle shadow
+  &.is-scrolled {
+    box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  // Menu open state
+  &.is-menu-open {
+    --header-bg: #{colors.$color-bg-dark};
+    --header-border: #{colors.$color-border-light};
+  }
+}

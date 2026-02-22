@@ -1,0 +1,274 @@
+// ========================================
+// BRANCH CONTENT BLOCK STYLES
+// Three-column editorial layout
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+@use '../../mixins' as *;
+
+.branch-content-block {
+  padding: clamp(40px, 6vw, 80px) 0;
+  background: colors.$color-bg-secondary;
+  border-bottom: 1px solid colors.$color-border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  // ----------------------------------------
+  // CONTAINER
+  // ----------------------------------------
+
+  &__container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  // ----------------------------------------
+  // THREE-COLUMN GRID
+  // ----------------------------------------
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 4vw, 40px);
+
+    @include md {
+      grid-template-columns: 1fr 1.2fr 1.4fr;
+      gap: clamp(32px, 4vw, 48px);
+      align-items: start;
+    }
+  }
+
+  // ----------------------------------------
+  // LEFT COLUMN: TITLE
+  // ----------------------------------------
+
+  &__left {
+    @include md {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  &__title {
+    font-family: typography.$font-family-heading;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: typography.$font-weight-regular;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-tight;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  // ----------------------------------------
+  // MIDDLE COLUMN: DESCRIPTION
+  // ----------------------------------------
+
+  &__middle {
+    @include md {
+      padding-top: spacing.$space-1;
+    }
+  }
+
+  &__description {
+    font-size: 1.05rem;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-relaxed;
+
+    p {
+      margin: 0 0 spacing.$space-4;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: colors.$color-text-primary;
+      font-weight: typography.$font-weight-semibold;
+    }
+
+    ul, ol {
+      margin: spacing.$space-3 0;
+      padding-left: spacing.$space-5;
+    }
+
+    li {
+      margin-bottom: spacing.$space-2;
+    }
+  }
+
+  // ----------------------------------------
+  // RIGHT COLUMN: MEDIA
+  // ----------------------------------------
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    gap: spacing.$space-4;
+
+    &--stacked {
+      gap: spacing.$space-3;
+    }
+  }
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    background: colors.$color-bg-tertiary;
+
+    &--secondary {
+      // Secondary media styling if needed
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  &__video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  // ----------------------------------------
+  // PLAY BUTTON
+  // ----------------------------------------
+
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: colors.$color-bg-secondary;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all effects.$transition-fast;
+    box-shadow: effects.$shadow-md;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      color: colors.$color-text-primary;
+      margin-left: 3px;
+    }
+
+    &:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: effects.$shadow-lg;
+    }
+
+    @include md {
+      width: 64px;
+      height: 64px;
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  // ----------------------------------------
+  // CAPTION
+  // ----------------------------------------
+
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    gap: spacing.$space-1;
+    text-align: right;
+    padding-top: spacing.$space-2;
+
+    strong {
+      font-size: 0.8125rem;
+      font-weight: typography.$font-weight-semibold;
+      color: colors.$color-text-primary;
+    }
+
+    span {
+      font-size: 0.75rem;
+      color: colors.$color-text-muted;
+      font-style: italic;
+    }
+  }
+
+  // ========================================
+  // TESTIMONIAL VARIANT
+  // ========================================
+
+  &--testimonial {
+    .branch-content-block__grid {
+      @include md {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .branch-content-block__left {
+      display: flex;
+      flex-direction: column;
+      gap: spacing.$space-6;
+    }
+  }
+
+  &__eyebrow {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: typography.$font-weight-medium;
+    color: colors.$color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  &__quote {
+    margin: 0;
+
+    p {
+      font-family: typography.$font-family-heading;
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: typography.$font-weight-light;
+      font-style: italic;
+      color: colors.$color-text-primary;
+      line-height: typography.$line-height-relaxed;
+      margin: 0 0 spacing.$space-4;
+    }
+  }
+
+  &__author {
+    display: block;
+    font-size: 0.8125rem;
+    font-style: normal;
+    color: colors.$color-text-muted;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: typography.$font-weight-medium;
+    color: colors.$color-text-primary;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color effects.$transition-fast;
+
+    &:hover {
+      color: colors.$color-primary;
+    }
+  }
+}

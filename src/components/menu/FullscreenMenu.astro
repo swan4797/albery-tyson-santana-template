@@ -1,0 +1,84 @@
+---
+// ========================================
+// FULLSCREEN MENU COMPONENT
+// Full-screen navigation overlay with nav links and tagline
+// ========================================
+
+import type { FullscreenMenuProps as Props } from './types'
+
+const {
+  businessName,
+  logoUrl,
+  hasValidLogo,
+  navItems,
+  navDescriptions,
+  defaultTagline
+} = Astro.props
+---
+
+<nav class="header__fullscreen" id="fullscreen-menu" aria-label="Main navigation" aria-hidden="true">
+
+  <div class="header__fullscreen-content">
+    <!-- Left Column: Navigation Links -->
+    <div class="header__fullscreen-column header__fullscreen-column--left">
+      <ul class="header__fullscreen-list" role="menubar">
+        {navItems.map((item) => (
+          <li
+            class={`header__fullscreen-item ${item.dropdown ? 'header__fullscreen-item--has-dropdown' : ''} ${item.highlight ? 'header__fullscreen-item--highlight' : ''}`}
+            role="none"
+            data-nav-description={navDescriptions[item.label] || ''}
+          >
+            {item.dropdown ? (
+              <>
+                <button
+                  type="button"
+                  class="header__fullscreen-link header__fullscreen-link--dropdown"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  role="menuitem"
+                >
+                  {item.label}
+                  <svg class="header__fullscreen-dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="header__fullscreen-dropdown" role="menu">
+                  <div class="header__fullscreen-dropdown-content">
+                    {item.dropdown.map((subItem) => (
+                      <a href={subItem.href} class="header__fullscreen-dropdown-link" role="menuitem" data-nav-description={subItem.description || ''}>
+                        <span class="header__fullscreen-dropdown-label">{subItem.label}</span>
+                        {subItem.description && (
+                          <span class="header__fullscreen-dropdown-desc">{subItem.description}</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <a href={item.href} class={`header__fullscreen-link ${item.highlight ? 'header__fullscreen-link--highlight' : ''}`} role="menuitem">
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Right Column: Dynamic Tagline -->
+    <div class="header__fullscreen-column header__fullscreen-column--right">
+      <div class="header__fullscreen-tagline-wrapper" id="fullscreen-tagline-wrapper" data-default-tagline={defaultTagline}>
+        <p class="header__fullscreen-tagline header__fullscreen-tagline--active" id="fullscreen-tagline-default">
+          The Club<br />
+          that makes your life<br />
+          richer.
+        </p>
+        <p class="header__fullscreen-tagline header__fullscreen-tagline--hover" id="fullscreen-tagline-hover" aria-hidden="true"></p>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style lang="scss" is:global>
+  @use '../../styles/components/header/fullscreen';
+</style>

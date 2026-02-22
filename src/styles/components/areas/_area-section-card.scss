@@ -1,0 +1,83 @@
+// ========================================
+// AREA SECTION CARD STYLES
+// Numbered list item with dividers
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+
+.area-section-card {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing.$space-5;
+  padding: clamp(20px, 3vw, 28px) 0;
+  border-bottom: 1px solid colors.$color-border-light;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  // ----------------------------------------
+  // NUMBER
+  // ----------------------------------------
+
+  &__number {
+    flex-shrink: 0;
+    font-family: typography.$font-family-heading;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: typography.$font-weight-light;
+    color: colors.$color-text-primary;
+    line-height: 1;
+    min-width: 2rem;
+  }
+
+  // ----------------------------------------
+  // BODY: TITLE + CONTENT
+  // ----------------------------------------
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 0.6875rem;
+    font-weight: typography.$font-weight-semibold;
+    color: colors.$color-text-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 spacing.$space-2;
+    line-height: typography.$line-height-base;
+  }
+
+  &__content {
+    font-size: 1.05rem;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-relaxed;
+
+    p {
+      margin: 0 0 spacing.$space-2;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: colors.$color-text-primary;
+      font-weight: typography.$font-weight-semibold;
+    }
+
+    ul, ol {
+      margin: spacing.$space-2 0;
+      padding-left: spacing.$space-4;
+    }
+
+    li {
+      margin-bottom: spacing.$space-1;
+    }
+  }
+}

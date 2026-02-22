@@ -1,0 +1,128 @@
+// ========================================
+// FAVOURITES STATE STYLES
+// Loading and empty state components
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+@use '../../mixins' as *;
+
+.favourites-state {
+  background: colors.$color-bg-secondary;
+  border: 1px solid colors.$color-border-light;
+  padding: clamp(60px, 10vw, 100px) spacing.$space-8;
+  text-align: center;
+}
+
+.favourites-state--hidden {
+  display: none;
+}
+
+// ----------------------------------------
+// ICON
+// ----------------------------------------
+
+.favourites-state__icon {
+  color: colors.$color-text-muted;
+  margin-bottom: spacing.$space-6;
+
+  svg {
+    width: 64px;
+    height: 64px;
+
+    @include md {
+      width: 80px;
+      height: 80px;
+    }
+  }
+}
+
+// ----------------------------------------
+// SPINNER (Loading State)
+// ----------------------------------------
+
+.favourites-state__spinner {
+  margin-bottom: spacing.$space-6;
+}
+
+.favourites-state__spinner-icon {
+  width: 40px;
+  height: 40px;
+  color: colors.$color-primary;
+  animation: favourites-spin 1s linear infinite;
+
+  @include md {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@keyframes favourites-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// ----------------------------------------
+// CONTENT
+// ----------------------------------------
+
+.favourites-state__title {
+  font-family: typography.$font-family-heading;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: typography.$font-weight-regular;
+  color: colors.$color-text-primary;
+  margin: 0 0 spacing.$space-3 0;
+  letter-spacing: -0.01em;
+}
+
+.favourites-state__message,
+.favourites-state__text {
+  font-size: 1.05rem;
+  color: colors.$color-text-primary;
+  line-height: typography.$line-height-relaxed;
+  margin: 0;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.favourites-state__message {
+  margin-bottom: spacing.$space-8;
+}
+
+// ----------------------------------------
+// CTA BUTTON
+// ----------------------------------------
+
+.favourites-state__button {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.$space-2;
+  padding: spacing.$space-3 spacing.$space-6;
+  background: colors.$color-bg-primary;
+  color: colors.$color-text-light;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: typography.$font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all effects.$transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: colors.$color-primary-dark;
+    transform: translateY(-2px);
+    box-shadow: effects.$shadow-lg;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

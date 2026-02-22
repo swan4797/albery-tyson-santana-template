@@ -1,0 +1,311 @@
+// ========================================
+// AREA DETAILS HERO STYLES
+// Split layout hero with contained image
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/effects' as effects;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+@use '../../mixins' as *;
+
+.area-hero {
+  position: relative;
+  padding: clamp(100px, 12vw, 140px) 0 clamp(40px, 6vw, 60px);
+  background: colors.$color-bg-tertiary;
+
+  // ----------------------------------------
+  // CONTAINER
+  // ----------------------------------------
+
+  &__container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  // ----------------------------------------
+  // HEADER: TITLE + DESCRIPTION
+  // ----------------------------------------
+
+  &__header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 4vw, 40px);
+    margin-bottom: clamp(32px, 5vw, 48px);
+
+    @include md {
+      grid-template-columns: 1.5fr 1fr;
+      align-items: end;
+    }
+  }
+
+  &__title-col {
+    // Title column
+  }
+
+  &__headline {
+    font-family: typography.$font-family-heading;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: typography.$font-weight-regular;
+    color: colors.$color-text-primary;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  &__desc-col {
+    @include md {
+      padding-bottom: spacing.$space-2;
+    }
+  }
+
+  &__description {
+    font-size: 0.9375rem;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-relaxed;
+    max-width: 520px;
+
+    @include md {
+      margin-left: auto;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // ----------------------------------------
+  // MEDIA CONTAINER
+  // ----------------------------------------
+
+  &__media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: colors.$color-bg-tertiary;
+    border-radius: effects.$radius-lg;
+  }
+
+  &__image,
+  &__video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 25 / 9;
+    object-fit: cover;
+    display: block;
+    border-radius: effects.$radius-lg;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &--light {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    &--medium {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    &--dark {
+      background: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  // ----------------------------------------
+  // SOCIAL LINKS
+  // ----------------------------------------
+
+  &__social {
+    position: absolute;
+    bottom: spacing.$space-5;
+    left: spacing.$space-5;
+    display: flex;
+    gap: spacing.$space-2;
+    z-index: 2;
+
+    @include md {
+      bottom: spacing.$space-6;
+      left: spacing.$space-6;
+      gap: spacing.$space-3;
+    }
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing.$space-2;
+    padding: spacing.$space-2 spacing.$space-4;
+    background: colors.$color-bg-secondary;
+    color: colors.$color-text-primary;
+    font-size: 0.75rem;
+    font-weight: typography.$font-weight-medium;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: all effects.$transition-fast;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      background: colors.$color-bg-primary;
+      color: colors.$color-text-light;
+    }
+
+    @include md {
+      padding: spacing.$space-2 spacing.$space-5;
+      font-size: 0.8125rem;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  // ----------------------------------------
+  // NAVIGATION TABS
+  // ----------------------------------------
+
+  &__nav {
+    display: flex;
+    gap: clamp(32px, 5vw, 56px);
+    padding-top: spacing.$space-6;
+    border-top: 1px solid colors.$color-border-light;
+    margin-top: spacing.$space-6;
+
+    @include md {
+      padding-top: spacing.$space-8;
+      margin-top: spacing.$space-8;
+    }
+  }
+
+  &__nav-link {
+    font-size: 0.875rem;
+    font-weight: typography.$font-weight-medium;
+    color: colors.$color-text-muted;
+    text-decoration: none;
+    padding-bottom: spacing.$space-2;
+    border-bottom: 2px solid transparent;
+    transition: all effects.$transition-fast;
+
+    &:hover {
+      color: colors.$color-text-primary;
+    }
+
+    &--active {
+      color: colors.$color-text-primary;
+      border-bottom-color: colors.$color-text-primary;
+    }
+  }
+
+  // ----------------------------------------
+  // CTA BUTTON
+  // ----------------------------------------
+
+  &__cta-wrap {
+    margin-top: spacing.$space-8;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing.$space-2;
+    font-size: 0.875rem;
+    font-weight: typography.$font-weight-semibold;
+    color: colors.$color-text-primary;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all effects.$transition-fast;
+
+    svg {
+      transition: transform effects.$transition-fast;
+    }
+
+    &:hover {
+      color: colors.$color-primary;
+
+      svg {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  // ----------------------------------------
+  // FLOATING ELEMENTS
+  // ----------------------------------------
+
+  &__phone-btn {
+    position: fixed;
+    bottom: spacing.$space-6;
+    right: spacing.$space-6;
+    display: flex;
+    align-items: center;
+    gap: spacing.$space-2;
+    padding: spacing.$space-3 spacing.$space-5;
+    background: colors.$color-bg-primary;
+    color: colors.$color-text-light;
+    font-size: 0.875rem;
+    font-weight: typography.$font-weight-medium;
+    text-decoration: none;
+    border-radius: 100px;
+    box-shadow: effects.$shadow-lg;
+    transition: all effects.$transition-fast;
+    z-index: 100;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: effects.$shadow-xl;
+    }
+
+    @include md {
+      bottom: spacing.$space-8;
+      right: spacing.$space-8;
+    }
+  }
+
+  &__scroll-indicator {
+    position: absolute;
+    bottom: spacing.$space-8;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    @include md {
+      bottom: spacing.$space-10;
+    }
+  }
+
+  &__scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(
+      180deg,
+      colors.$color-text-primary 0%,
+      transparent 100%
+    );
+    animation: scroll-pulse 2s ease-in-out infinite;
+
+    @include md {
+      height: 64px;
+    }
+  }
+}
+
+@keyframes scroll-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scaleY(0.8);
+  }
+}

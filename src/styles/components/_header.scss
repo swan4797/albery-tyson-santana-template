@@ -1,0 +1,32 @@
+// ========================================
+// HEADER STYLES
+// Modular navigation header with variant support
+// ========================================
+//
+// Structure:
+//   header/
+//     _base.scss          - Shared styles, layout, base navigation
+//     _mobile.scss        - Mobile toggle, hamburger animation
+//     _fullscreen.scss    - Fullscreen navigation overlay
+//     variants/
+//       _transparent.scss - Transparent variant (hero pages)
+//       _solid.scss       - Solid variant (standard pages)
+//       _dark.scss        - Dark variant (dark backgrounds)
+//       _minimal.scss     - Minimal variant (clean/borderless)
+//
+// ========================================
+
+// Base styles (shared across all variants)
+@forward 'header/base';
+
+// Mobile styles (hamburger, toggle)
+@forward 'header/mobile';
+
+// Fullscreen navigation overlay (hide $z-dropdown to avoid conflict with base)
+@forward 'header/fullscreen' hide $z-dropdown;
+
+// Variant styles
+@forward 'header/variants/transparent';
+@forward 'header/variants/solid';
+@forward 'header/variants/dark';
+@forward 'header/variants/minimal';

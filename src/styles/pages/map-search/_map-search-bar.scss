@@ -1,0 +1,190 @@
+// ========================================
+// MAP SEARCH BAR STYLES
+// Location search with autocomplete
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/effects' as effects;
+
+// ========================================
+// ANIMATIONS
+// ========================================
+
+@keyframes map-search-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ========================================
+// SEARCH BAR CONTAINER
+// ========================================
+
+.map-search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.map-search-bar__input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+// ========================================
+// INPUT
+// ========================================
+
+.map-search-bar__input {
+  width: 100%;
+  padding: spacing.$space-3 spacing.$space-10 spacing.$space-3 spacing.$space-4;
+  font-size: typography.$font-size-base;
+  font-family: typography.$font-family-body;
+  border: 2px solid colors.$color-border-light;
+  border-radius: effects.$radius-md;
+  outline: none;
+  transition: all effects.$transition-base;
+
+  &::placeholder {
+    color: colors.$color-text-muted;
+  }
+
+  &:hover {
+    border-color: colors.$color-primary;
+  }
+
+  &:focus {
+    border-color: colors.$color-primary;
+    box-shadow: 0 0 0 3px colors.$color-primary-10;
+  }
+}
+
+// ========================================
+// ICON CONTAINER
+// ========================================
+
+.map-search-bar__icon {
+  position: absolute;
+  right: spacing.$space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: colors.$color-text-muted;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// ========================================
+// LOADING SPINNER
+// ========================================
+
+.map-search-bar__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid colors.$color-border-light;
+  border-top-color: colors.$color-primary;
+  border-radius: 50%;
+  animation: map-search-spin 0.6s linear infinite;
+}
+
+// ========================================
+// RESULTS DROPDOWN
+// ========================================
+
+.map-search-bar__results {
+  position: absolute;
+  top: calc(100% + spacing.$space-2);
+  left: 0;
+  right: 0;
+  background-color: colors.$color-white;
+  border: 2px solid colors.$color-border-light;
+  border-radius: effects.$radius-md;
+  box-shadow: effects.$shadow-lg;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+// ========================================
+// RESULT ITEM
+// ========================================
+
+.map-search-bar__result {
+  width: 100%;
+  padding: spacing.$space-3 spacing.$space-4;
+  text-align: left;
+  border: none;
+  background-color: colors.$color-white;
+  cursor: pointer;
+  transition: background-color effects.$transition-fast;
+  font-family: typography.$font-family-body;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid colors.$color-bg-tertiary;
+  }
+
+  &:hover,
+  &--selected {
+    background-color: colors.$color-bg-tertiary;
+  }
+}
+
+.map-search-bar__result-content {
+  display: flex;
+  align-items: center;
+  gap: spacing.$space-3;
+}
+
+.map-search-bar__result-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.map-search-bar__result-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-search-bar__result-title {
+  font-size: typography.$font-size-sm;
+  font-weight: typography.$font-weight-semibold;
+  color: colors.$color-text-primary;
+  margin-bottom: 2px;
+}
+
+.map-search-bar__result-subtitle {
+  font-size: typography.$font-size-xs;
+  color: colors.$color-text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ========================================
+// NO RESULTS
+// ========================================
+
+.map-search-bar__no-results {
+  position: absolute;
+  top: calc(100% + spacing.$space-2);
+  left: 0;
+  right: 0;
+  background-color: colors.$color-white;
+  border: 2px solid colors.$color-border-light;
+  border-radius: effects.$radius-md;
+  box-shadow: effects.$shadow-lg;
+  padding: spacing.$space-4;
+  text-align: center;
+  color: colors.$color-text-muted;
+  font-size: typography.$font-size-sm;
+  font-family: typography.$font-family-body;
+}

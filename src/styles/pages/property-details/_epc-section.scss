@@ -1,0 +1,258 @@
+// ========================================
+// ENERGY PERFORMANCE SECTION STYLES
+// Three-column editorial layout
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/typography' as typography;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/effects' as effects;
+@use '../../mixins' as *;
+
+.epc-section {
+  padding: clamp(40px, 6vw, 80px) 0;
+  border-bottom: 1px solid colors.$color-border-light;
+
+  // ----------------------------------------
+  // CONTAINER
+  // ----------------------------------------
+
+  &__container {
+    max-width: 85%;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+
+  // ----------------------------------------
+  // THREE-COLUMN GRID
+  // ----------------------------------------
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 4vw, 40px);
+
+    @include md {
+      grid-template-columns: 1fr 1.2fr 1.4fr;
+      gap: clamp(32px, 4vw, 48px);
+      align-items: start;
+    }
+  }
+
+  // ----------------------------------------
+  // LEFT COLUMN: TITLE
+  // ----------------------------------------
+
+
+  &__eyebrow {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: typography.$font-weight-medium;
+    color: colors.$color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: spacing.$space-3;
+  }
+
+  &__title {
+    font-family: typography.$font-family-heading;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: typography.$font-weight-regular;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-tight;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  // ----------------------------------------
+  // MIDDLE COLUMN: RATINGS
+  // ----------------------------------------
+
+  &__middle {
+    @include md {
+      padding-top: spacing.$space-1;
+    }
+  }
+
+  &__ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: spacing.$space-4;
+    align-items: flex-start;
+
+    @media (max-width: 768px) {
+      justify-content: flex-start;
+    }
+  }
+
+  &__rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: spacing.$space-2;
+  }
+
+  &__rating-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.75rem;
+    font-weight: typography.$font-weight-bold;
+    font-family: typography.$font-family-body;
+
+    @include md {
+      width: 4.5rem;
+      height: 4.5rem;
+      font-size: 2rem;
+    }
+  }
+
+  &__rating-label {
+    font-size: 0.6875rem;
+    font-weight: typography.$font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: colors.$color-text-muted;
+    font-family: typography.$font-family-body;
+  }
+
+  &__score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: spacing.$space-1;
+    padding: spacing.$space-4 spacing.$space-5;
+    background-color: colors.$color-bg-tertiary;
+
+    &--potential {
+      background-color: colors.$color-success-lighter;
+    }
+  }
+
+  &__score-value {
+    font-family: typography.$font-family-heading;
+    font-size: 1.5rem;
+    font-weight: typography.$font-weight-semibold;
+    color: colors.$color-text-primary;
+
+    &--potential {
+      color: colors.$color-success;
+    }
+
+    @include md {
+      font-size: 1.75rem;
+    }
+  }
+
+  &__score-label {
+    font-size: 0.6875rem;
+    font-weight: typography.$font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: colors.$color-text-muted;
+    font-family: typography.$font-family-body;
+  }
+
+  &__description {
+    font-size: 1.05rem;
+    color: colors.$color-text-primary;
+    line-height: typography.$line-height-relaxed;
+    margin: spacing.$space-5 0;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // ----------------------------------------
+  // RIGHT COLUMN: CERTIFICATES
+  // ----------------------------------------
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    gap: spacing.$space-4;
+  }
+
+  &__certificates {
+    display: grid;
+    gap: spacing.$space-3;
+
+    &--single {
+      grid-template-columns: 1fr;
+    }
+
+    &--multiple {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  &__certificate-link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid colors.$color-border-light;
+    transition: all effects.$transition-fast;
+
+    &:hover {
+      border-color: colors.$color-primary;
+      box-shadow: effects.$shadow-md;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  // ----------------------------------------
+  // BADGE
+  // ----------------------------------------
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing.$space-2;
+    padding: spacing.$space-2 spacing.$space-4;
+    background-color: colors.$color-bg-tertiary;
+    color: colors.$color-text-primary;
+    font-size: 0.8125rem;
+    font-weight: typography.$font-weight-medium;
+    font-family: typography.$font-family-body;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      stroke: colors.$color-primary;
+      stroke-width: 1.5;
+      fill: none;
+    }
+  }
+
+  // ----------------------------------------
+  // CAPTION
+  // ----------------------------------------
+
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    gap: spacing.$space-1;
+    text-align: right;
+    padding-top: spacing.$space-2;
+
+    strong {
+      font-size: 0.8125rem;
+      font-weight: typography.$font-weight-semibold;
+      color: colors.$color-text-primary;
+    }
+
+    span {
+      font-size: 0.75rem;
+      color: colors.$color-text-muted;
+      font-style: italic;
+    }
+  }
+}

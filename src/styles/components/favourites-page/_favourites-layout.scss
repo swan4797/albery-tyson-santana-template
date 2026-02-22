@@ -1,0 +1,24 @@
+// ========================================
+// FAVOURITES PAGE LAYOUT STYLES
+// Page and container layout
+// Using centralized design tokens
+// ========================================
+
+@use '../../tokens/colors' as colors;
+@use '../../tokens/spacing' as spacing;
+@use '../../mixins' as *;
+
+.favourites-page {
+  min-height: 100vh;
+  background: colors.$color-bg-secondary;
+}
+
+.favourites-main {
+  padding: clamp(40px, 6vw, 60px) 0 clamp(60px, 8vw, 100px);
+}
+
+.favourites-container {
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}

@@ -1,0 +1,132 @@
+---
+// ========================================
+// BUYERS PAGE
+// Services page for property buyers
+// Dynamic content from Stratos CRM
+// ========================================
+
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import IntroSection from '../components/static-page/layouts/IntroSection.astro'
+import ContentBlock from '../components/static-page/layouts/ContentBlock.astro'
+import CTABanner from '../components/static-page/layouts/CTABanner.astro'
+
+// Page content utilities
+import {
+  getPageContent,
+  hasSection,
+  getSectionTitle,
+  getSectionContent,
+  getSectionImage,
+  getHeroImage,
+} from '../lib/pages'
+
+// Fetch buyers page content from Stratos CRM
+const pageContent = await getPageContent('buyers')
+
+// Get hero image from CMS
+const heroImage = getHeroImage(pageContent)
+
+const pageTitle = pageContent?.page_title || 'Buying a Property'
+const pageDescription = 'Find your perfect home with our expert guidance. We make buying a property simple and stress-free.'
+
+// Check which sections exist in CMS
+const hasBuyerServices = hasSection(pageContent, 'why_choose_us')
+const hasBuyingProcess = hasSection(pageContent, 'areas_of_expertise')
+const hasFirstTimeBuyers = hasSection(pageContent, 'getting_started')
+const hasCta = hasSection(pageContent, 'cta')
+
+// Get section images
+const buyerServicesImage = getSectionImage(pageContent, 'why_choose_us')
+const buyingProcessImage = getSectionImage(pageContent, 'areas_of_expertise')
+const firstTimeBuyersImage = getSectionImage(pageContent, 'getting_started')
+const ctaImage = getSectionImage(pageContent, 'cta')
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <!-- Hero Section -->
+  <Hero
+    headline={pageTitle}
+    description={pageContent?.content || "We make buying a property simple and stress-free. Let our expert team guide you to your dream home."}
+    ctaText="Start Your Search"
+    ctaLink="/search?listing_type=sale"
+    backgroundType="image"
+    backgroundSrc={heroImage?.url || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80"}
+    overlayOpacity="dark"
+    showPhoneButton={false}
+    showScrollIndicator={false}
+  />
+
+  <!-- Intro Section -->
+  <IntroSection
+    title="Expert Buyer Support"
+    subtitle="Your Journey"
+    description="Whether you're a first-time buyer or looking to move up the ladder, we're here to help. Our team provides personalised guidance through every step of the buying process, from initial search to picking up the keys."
+    ctaText="View properties"
+    ctaLink="/search?listing_type=sale"
+  />
+
+  <!-- Content Blocks - Alternating Layout -->
+  {hasBuyerServices && (
+    <ContentBlock
+      blockKey="why_choose_us"
+      pageContent={pageContent}
+      mediaSrc={buyerServicesImage?.url || "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80"}
+      mediaAlt={buyerServicesImage?.alt || "Buyer services"}
+      title="Expert Buyer Support"
+      subtitle="Your Journey"
+      description="Whether you're a first-time buyer or looking to move up the ladder, we're here to help. Our team provides personalised guidance through every step of the buying process, from initial search to picking up the keys."
+      ctaText="View properties"
+      ctaLink="/search?listing_type=sale"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+
+  {hasBuyingProcess && (
+    <ContentBlock
+      blockKey="areas_of_expertise"
+      pageContent={pageContent}
+      mediaSrc={buyingProcessImage?.url || "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1200&q=80"}
+      mediaAlt={buyingProcessImage?.alt || "The buying process"}
+      title="The Buying Process"
+      subtitle="Made Simple"
+      description="We'll arrange viewings that suit your schedule, provide detailed information about each property, and guide you through making an offer. Our experienced negotiators work to get you the best deal."
+      ctaText="Book a viewing"
+      ctaLink="/contact"
+      imagePosition="right"
+      overlayStrength="light"
+      textBackground="#f9f9f9"
+    />
+  )}
+
+  <!-- CTA Banner -->
+  {hasCta && (
+    <CTABanner
+      blockKey="cta"
+      pageContent={pageContent}
+      backgroundType={ctaImage?.url ? "image" : "none"}
+      backgroundSrc={ctaImage?.url}
+      primaryCtaText="Search Properties"
+      primaryCtaLink="/search?listing_type=sale"
+      secondaryCtaText="Contact Us"
+      secondaryCtaLink="/contact"
+    />
+  )}
+
+  {hasFirstTimeBuyers && (
+    <ContentBlock
+      blockKey="getting_started"
+      pageContent={pageContent}
+      mediaSrc={firstTimeBuyersImage?.url || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80"}
+      mediaAlt={firstTimeBuyersImage?.alt || "First time buyers"}
+      title="First-Time Buyers"
+      subtitle="We're Here to Help"
+      description="Buying your first home is exciting but can feel overwhelming. We specialise in helping first-time buyers navigate the process with clear advice, patience, and support every step of the way."
+      ctaText="Get started"
+      ctaLink="/contact"
+      imagePosition="left"
+      overlayStrength="light"
+    />
+  )}
+</Layout>

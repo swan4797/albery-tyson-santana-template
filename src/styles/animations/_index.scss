@@ -1,0 +1,9 @@
+// ========================================
+// ANIMATIONS INDEX
+// Central export point for all animations
+// Usage: @use 'animations';
+// ========================================
+
+@forward 'keyframes';
+@forward 'scroll-reveal';
+@forward 'utilities';
